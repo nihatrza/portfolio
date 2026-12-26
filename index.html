@@ -439,7 +439,41 @@ dialog:has(.viewer){width:min(94%,1000px);max-height:92dvh}
 @media(max-width:670px){.position{max-width:none;order:0;flex:1;text-align:center}.original:not([hidden]){position:static;display:block;text-align:right;margin-top:10px}.project{padding:0 16px 18px}.thumb{margin:0 -16px 4px}.project h4{font-size:1.19rem}.detail h2{font-size:1.36rem}.detail{padding:18px}.trackhead{gap:10px}.filters button{padding:8px 10px}.trackhead .tile{width:38px;height:38px}.fallback .tag{padding:2px 5px}.fallback:not([hidden]){gap:6px}.fullframe .fallback .tags{display:none}.cardmeta{gap:4px 12px}.filters{gap:5px}}
 @media(max-width:390px){.filters button{font-size:.78rem;padding:8px}.filters button:not(:first-child):before{display:none}.thumb .fallback .tags{padding-right:18px}.fallback strong{font-size:.875rem}}
 
-.foot a.liveDashboard,.detail a.liveDashboard{color:var(--accent)}.detail .liveDashboard{display:flex;width:fit-content;margin-top:22px}.liveDashboard:hover{text-decoration:underline}</style>
+.foot a.liveDashboard,.detail a.liveDashboard{color:var(--accent)}.detail .liveDashboard{display:flex;width:fit-content;margin-top:22px}.liveDashboard:hover{text-decoration:underline}/* Keep the data wave as the sole hero illustration. */
+header.wrap nav{border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none;padding-inline:0;background:var(--bg)}
+.visual{background:none;inset-block-start:0}
+.visual:before,.metric .tile{display:none}
+.dot{animation:none;box-shadow:none}
+.status{font: .84rem var(--mono)}
+h1{line-height:1.04;letter-spacing:-.055em;font-weight:620}
+.intro{max-width:min(50%,52ch);line-height:1.6}
+.btn,.filters button,.tag,.badge{border-radius:6px}
+.primary:hover{box-shadow:none}
+.metrics{border-inline:0;border-radius:0;background:none}
+.metric:first-child{padding-left:0}
+.metric strong{font-variant-numeric:tabular-nums}
+section.wrap{padding-top:clamp(56px,5.4vw,84px)}
+.card,.step,dialog{border-radius:12px}
+.card:hover{transform:none;background:var(--panel);box-shadow:none}
+.card .tag{border:none;background:var(--faint);font-size:.8rem;padding:5px 8px}
+.card .art{background:color-mix(in srgb,var(--t) 5%,var(--panel))}
+.filters button{min-height:40px}
+@media(min-width:760px){
+.hero{padding-top:clamp(56px,5vw,84px)}
+.copyarea{padding-bottom:clamp(56px,5vw,84px)}
+.loc{bottom:26px}
+}
+@media(max-width:759px){
+.visual{top:auto;bottom:44px;height:138px}
+.copyarea{padding-bottom:186px}
+.intro{max-width:50ch}
+h1{font-size:clamp(1.9rem,9.1vw,3.5rem)}
+.metric:nth-child(odd){padding-left:0;border-left:0}
+.metric small{line-height:1.4}
+.filters{gap:4px}
+.filters button{padding-inline:8px}
+}
+</style>
 <meta name="generator" content="Tailwind CSS and Lucide"><!-- ISC License
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
@@ -704,7 +738,7 @@ function render(){
  $('nav').innerHTML='<a href="#main" class="flex items-center" aria-label="'+name+'"><span class="brand">NR<b>.</b></span><span class="identity">'+identity+'</span></a><div class="links" id="links">'+Object.entries(sections).map(([id,x])=>'<a href="#'+id+'">'+t(x)+'</a>').join('')+'</div><div class="actions flex items-center"><button id="lang" class="lang" aria-label="'+t('Azərbaycan dilinə keç|Switch to English')+'">'+(az?'EN<i>/</i><b>AZ</b>':'<b>EN</b><i>/</i>AZ')+'</button>'+themeBtn()+control('quick','Command','Command palette (Ctrl / ⌘ K)|Əmrlər (Ctrl / ⌘ K)')+'<a id="cv" class="btn resume" download="Nihat_Rzaguluzada_CV.pdf">'+icon('Download')+t('Resume|CV')+'</a>'+control('menu','Menu','Menu|Menyu')+'</div>';
  $('#cv').href=resume;
  $('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-controls','links');
- $('.copyarea').innerHTML='<div class="mobileid">'+identity+'</div><div class="status"><span class="dot"></span>'+t('Open to Data Engineering & Analytics Opportunities|Data mühəndisliyi və analitika üzrə iş təkliflərinə açığam')+'</div><h1>'+t('Building resilient<br>data pipelines &<br><span>decision-ready analytics.</span>|Etibarlı məlumat<br>axınları qururam,<br><span>qərarlar üçün təhlil edirəm.</span>')+'</h1><p class="intro">'+t('I build Kafka streams and Airflow pipelines on cloud VMs, model star schema warehouses, and turn data into risk analysis and executive Power BI dashboards.|Real vaxt rejimində Kafka axınlarından və bulud serverlərində Airflow ilə proseslərin idarə edilməsindən tutmuş ulduz sxemli məlumat anbarlarına və rəhbərlik üçün Power BI hesabatlarına qədər bütün sistemi qururam.')+'</p><div class="ctas flex flex-wrap"><a class="btn primary" href="#projects">'+icon('Layers')+t('View Featured Work|Seçilmiş layihələr')+'</a>'+link(gh,icon('Github')+t('GitHub Profile|GitHub profili'),'btn')+'</div><div class="loc">'+icon('MapPin')+t('Baku, Azerbaijan|Bakı, Azərbaycan')+' · UTC+4 '+toggleMotion()+'</div>';
+ $('.copyarea').innerHTML='<div class="mobileid">'+identity+'</div><div class="status"><span class="dot"></span>'+t('Open to work|İş təkliflərinə açığam')+'</div><h1>'+t('Data engineering<br>& analytics|Data mühəndisliyi<br>və analitika')+'</h1><p class="intro">'+t('I build data pipelines with Kafka and Airflow. My New York projects cover over 200 million rides and nearly 46 million requests for city services.|Kafka və Airflow ilə məlumat axınları qururam. Nyu-York üzrə layihələrimdə 200 milyondan çox səfər və şəhər xidmətlərinə 46 milyona yaxın müraciət haqqında məlumatı emal etmişəm.')+'</p><div class="ctas flex flex-wrap"><a class="btn primary" href="#projects">'+icon('Layers')+t('View projects|Layihələrə bax')+'</a>'+link(gh,icon('Github')+t('GitHub|GitHub'),'btn')+'</div><div class="loc">'+icon('MapPin')+t('Baku, Azerbaijan|Bakı, Azərbaycan')+' · UTC+4 '+toggleMotion()+'</div>';
  $('.metrics').innerHTML=[['Database',t('243.5M+|243,5 mln+'),'Records Processed|Emal edilmiş qeyd'],['ChartNoAxesCombined','$304.62M','Loan Volume Analyzed|Kredit portfelinin həcmi'],['Layers','14','Data Projects|Data layihəsi'],['BadgeCheck','4','Verified Certifications|Təsdiqli sertifikat']].map(([g,v,s],i)=>'<div class="metric" '+(i<2?tintTrack(i+1):tint(i))+'>'+tile(g)+'<div><strong>'+v+'</strong><small>'+t(s)+'</small></div></div>').join('');
  ['Featured Projects|Seçilmiş layihələr','How I Build|İş prosesim','Tech Stack|Texnologiyalar','Credentials & Education|Sertifikatlar və təhsil'].forEach((v,i)=>$$('section.wrap h2')[i].textContent=t(v));
  showCases();
