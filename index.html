@@ -37,8 +37,8 @@ dialog{background:#f8efdf;color:inherit;max-width:none;max-height:none;width:100
 header div{align-items:center;margin-top:0;gap:2vw}#lang{display:flex;position:relative;border:1px solid #362c2390;background:#fff6e688;border-radius:40px;padding:3px;box-shadow:0 2px 3px #452c151c;font:bold 13px monospace}
 #lang span{position:relative;padding:8px 12px;transition:color .2s}
 #lang:before{content:'';position:absolute;inset:3px 50% 3px 3px;border-radius:24px;background:var(--blue);transition:transform .32s}
-:lang(az) #lang:before{transform:translateX(100%)}
-html[lang=en] #lang span:first-child,html[lang=az] #lang span:last-child{color:white}
+#lang[aria-pressed=true]:before{transform:translateX(100%)}
+#lang[aria-pressed=false] span:first-child,#lang[aria-pressed=true] span:last-child{color:white}
 #bio:hover{color:var(--blue)}
 #about{background:#fcf0df;max-width:960px;width:92vw;max-height:94svh;height:auto;margin:auto;display:none;padding:68px 5vw 46px}
 #about[open]{display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center}
@@ -62,9 +62,9 @@ small,footer,nav,#tech,code{font-size:max(12px,min(1vw,1.85vh))}
 .t strong{overflow-wrap:anywhere}
 @media(max-width:767px){
  small{font-size:12px;letter-spacing:.16em}
- nav{font-size:12px;letter-spacing:0;max-width:98vw;white-space:normal}
+ nav{font-size:12px;letter-spacing:0;width:max-content;max-width:98vw;white-space:normal}
  nav button{padding:9px 7px;line-height:1.15}
- #tech,footer{font-size:12px}
+ #tech,footer{font-size:12px}#info{width:min(74%,calc(100% - 96px))}
  header{gap:8px}
  footer{gap:5px}
  #hint{text-align:center}
@@ -89,7 +89,7 @@ small,footer,nav,#tech,code{font-size:max(12px,min(1vw,1.85vh))}
 <g font-family="monospace" font-weight="bold" font-size="17" fill="#f1d9a9"><text x="20" y="40">BAKU • AZ</text><text x="218" y="40">VHS</text><text x="20" y="335">DATA ENGINEER</text><text x="228" y="335">01</text></g>
 <g fill="#152e38"><circle cx="33" cy="246" r="7"/><circle cx="140" cy="246" r="7"/><circle cx="247" cy="246" r="7"/><path d="M33 244H247V248H33Z"/></g></svg>
 <section><code id="aboutLabel"></code><h2 id="who"></h2><p id="intro"></p><p id="work"></p><a href="https://github.com/nihatrza" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target="_blank">LinkedIn ↗</a></section></dialog>
-<section id="catalog" hidden><article><h2>Azerbaijan Aviation</h2><p>Python / Apache Airflow / Oracle Cloud</p><p lang="en">Flight data from five Azerbaijani airports is collected on a schedule. Airflow runs on Oracle Cloud and BigQuery stores the analytical model.</p><p lang="az">Beş Azərbaycan hava limanının uçuş məlumatlarını cədvəl üzrə toplayıram. Airflow Oracle Cloud-da işləyir, analitik model isə BigQuery-də saxlanılır.</p><p>AeroDataBox → Airflow → BigQuery → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline">GitHub ↗</a></article><article><h2>NYC Ride-Hailing</h2><p>Polars / DuckDB / Power BI</p><p lang="en">Polars processes 243.5M+ trips from 2025. A DuckDB star schema connects trip records to reporting dimensions.</p><p lang="az">Polars ilə 2025-ci ilin 243,5 milyondan çox səfər qeydini emal edib DuckDB-də ulduz sxemi qurdum.</p><p>TLC Parquet → Polars → DuckDB → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025">GitHub ↗</a></article><article><h2>Customer Churn</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore how bank customer churn varies across segments and account activity.</p><p lang="az">Bank müştərilərinin ayrılma göstəricisini seqmentlər və hesab aktivliyi üzrə müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/bank-customer-churn-analytics">GitHub ↗</a></article><article><h2>Turbo.az</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare asking prices across more than 3,934 vehicle listings in Azerbaijan.</p><p lang="az">Azərbaycan avtomobil bazarında 3 934-dən çox elanın qiymətlərini müqayisə etdim.</p><p>Turbo.az → Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/turboaz-car-market-analysis">GitHub ↗</a></article><article><h2>HR Analytics</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore patterns of employee turnover and compare retention risks across workforce groups.</p><p lang="az">İşçi axınını araşdırdım və müxtəlif işçi qruplarında ayrılma riskini müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/hr-analytics-attrition-risk">GitHub ↗</a></article><article><h2>Supply Chain</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare stock levels with demand to identify inventory imbalances.</p><p lang="az">Anbar qalığını tələbatla müqayisə edərək ehtiyat çatışmazlığı və artıqlığını araşdırdım.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/supply-chain-inventory-optimization">GitHub ↗</a></article><article><h2>E-Commerce</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Connect sales trends with customer purchasing behavior in SmartRetail.</p><p lang="az">SmartRetail satış dinamikasını müştərilərin alış vərdişləri ilə birlikdə təhlil etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/ecommerce-sales-customer-analytics">GitHub ↗</a></article><article><h2>Cinema Finance</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare cinema budgets and box office revenue across 1923–2023.</p><p lang="az">1923–2023-cü illərdə filmlərin büdcələrini və kassa gəlirlərini müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/movies-financial-analytics">GitHub ↗</a></article><article><h2>Global Movie Pipeline</h2><p>Airflow / BigQuery / Power BI</p><p lang="en">Scheduled incremental loads bring TMDB data into a cloud warehouse for film performance reporting.</p><p lang="az">TMDB məlumatlarının mərhələli yüklənməsini avtomatlaşdırıb film göstəriciləri üçün bulud anbarı qurdum.</p><p>TMDB → Airflow → BigQuery → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/global-movie-analytics-pipeline">GitHub ↗</a></article><article><h2>YouTube Trends</h2><p>Python / Airflow / PostgreSQL</p><p lang="en">Track trending videos over time across more than 100 countries.</p><p lang="az">100-dən çox ölkədə populyar videoların zamanla necə dəyişdiyini araşdırdım.</p><p>YouTube → Airflow → PostgreSQL</p><a data-group="DE" href="https://github.com/nihatrza/youtube-global-analytics">GitHub ↗</a></article><article><h2>NYC 311</h2><p>AWS S3 / DuckDB / Superset</p><p lang="en">Across 45.9M+ service requests, the median resolution was about 23 hours. Invalid closure timestamps were excluded from duration calculations.</p><p lang="az">45,9 milyondan çox müraciət üzrə etibarlı qeydlərdə median həll müddəti təxminən 23 saat idi. Yanlış bağlanma tarixlərini müddət hesabından çıxardım.</p><p>NYC Open Data → S3 → Polars → DuckDB → Superset</p><a data-group="DE" href="https://github.com/nihatrza/nyc-311-data-engineering">GitHub ↗</a></article><article><h2>Fraud Detection</h2><p>Kafka / LightGBM / PostgreSQL</p><p lang="en">Simulated card transactions stream through Kafka for fraud scoring. A dashboard displays the model results.</p><p lang="az">Simulyasiya edilmiş kart əməliyyatlarını Kafka üzərindən ötürüb LightGBM ilə riskini qiymətləndirdim.</p><p>Kafka → LightGBM → PostgreSQL → Streamlit</p><a data-group="DE" href="https://github.com/nihatrza/kafka-fraud-detection">GitHub ↗</a></article><article><h2>Crypto Trades</h2><p>Kafka / TimescaleDB / Parquet</p><p lang="en">Two consumers store Bitcoin and Ethereum trades for historical analysis and near-real-time monitoring.</p><p lang="az">İki Kafka istehlakçısı Bitcoin və Ethereum əməliyyatlarını tarixi təhlil və monitorinq üçün saxlayır.</p><p>Binance → Kafka → TimescaleDB + Parquet</p><a data-group="DE" href="https://github.com/nihatrza/realtime-crypto-pipeline">GitHub ↗</a></article><article><h2>Credit Risk</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore loan performance and credit exposure across a $304.62M portfolio.</p><p lang="az">304,62 milyon dollarlıq portfel üzrə kredit riskini və ödəniş göstəricilərini araşdırdım.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/credit-risk-analytics">GitHub ↗</a></article></section>
+<section id="catalog" hidden lang="en"><article><h2>Azerbaijan Aviation</h2><p>Python / Apache Airflow / Oracle Cloud</p><p lang="en">Flight data from five Azerbaijani airports is collected on a schedule. Airflow runs on Oracle Cloud and BigQuery stores the analytical model.</p><p lang="az">Beş Azərbaycan hava limanının uçuş məlumatlarını cədvəl üzrə toplayıram. Airflow Oracle Cloud-da işləyir, analitik model isə BigQuery-də saxlanılır.</p><p>AeroDataBox → Airflow → BigQuery → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline">GitHub ↗</a></article><article><h2>NYC Ride-Hailing</h2><p>Polars / DuckDB / Power BI</p><p lang="en">Polars processes 243.5M+ trips from 2025. A DuckDB star schema connects trip records to reporting dimensions.</p><p lang="az">Polars ilə 2025-ci ilin 243,5 milyondan çox səfər qeydini emal edib DuckDB-də ulduz sxemi qurdum.</p><p>TLC Parquet → Polars → DuckDB → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025">GitHub ↗</a></article><article><h2>Customer Churn</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore how bank customer churn varies across segments and account activity.</p><p lang="az">Bank müştərilərinin ayrılma göstəricisini seqmentlər və hesab aktivliyi üzrə müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/bank-customer-churn-analytics">GitHub ↗</a></article><article><h2>Turbo.az</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare asking prices across more than 3,934 vehicle listings in Azerbaijan.</p><p lang="az">Azərbaycan avtomobil bazarında 3 934-dən çox elanın qiymətlərini müqayisə etdim.</p><p>Turbo.az → Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/turboaz-car-market-analysis">GitHub ↗</a></article><article><h2>HR Analytics</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore patterns of employee turnover and compare retention risks across workforce groups.</p><p lang="az">İşçi axınını araşdırdım və müxtəlif işçi qruplarında ayrılma riskini müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/hr-analytics-attrition-risk">GitHub ↗</a></article><article><h2>Supply Chain</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare stock levels with demand to identify inventory imbalances.</p><p lang="az">Anbar qalığını tələbatla müqayisə edərək ehtiyat çatışmazlığı və artıqlığını araşdırdım.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/supply-chain-inventory-optimization">GitHub ↗</a></article><article><h2>E-Commerce</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Connect sales trends with customer purchasing behavior in SmartRetail.</p><p lang="az">SmartRetail satış dinamikasını müştərilərin alış vərdişləri ilə birlikdə təhlil etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/ecommerce-sales-customer-analytics">GitHub ↗</a></article><article><h2>Cinema Finance</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare cinema budgets and box office revenue across 1923–2023.</p><p lang="az">1923–2023-cü illərdə filmlərin büdcələrini və kassa gəlirlərini müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/movies-financial-analytics">GitHub ↗</a></article><article><h2>Global Movie Pipeline</h2><p>Airflow / BigQuery / Power BI</p><p lang="en">Scheduled incremental loads bring TMDB data into a cloud warehouse for film performance reporting.</p><p lang="az">TMDB məlumatlarının mərhələli yüklənməsini avtomatlaşdırıb film göstəriciləri üçün bulud anbarı qurdum.</p><p>TMDB → Airflow → BigQuery → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/global-movie-analytics-pipeline">GitHub ↗</a></article><article><h2>YouTube Trends</h2><p>Python / Airflow / PostgreSQL</p><p lang="en">Track trending videos over time across more than 100 countries.</p><p lang="az">100-dən çox ölkədə populyar videoların zamanla necə dəyişdiyini araşdırdım.</p><p>YouTube → Airflow → PostgreSQL</p><a data-group="DE" href="https://github.com/nihatrza/youtube-global-analytics">GitHub ↗</a></article><article><h2>NYC 311</h2><p>AWS S3 / DuckDB / Superset</p><p lang="en">Across 45.9M+ service requests, the median resolution was about 23 hours. Invalid closure timestamps were excluded from duration calculations.</p><p lang="az">45,9 milyondan çox müraciət üzrə etibarlı qeydlərdə median həll müddəti təxminən 23 saat idi. Yanlış bağlanma tarixlərini müddət hesabından çıxardım.</p><p>NYC Open Data → S3 → Polars → DuckDB → Superset</p><a data-group="DE" href="https://github.com/nihatrza/nyc-311-data-engineering">GitHub ↗</a></article><article><h2>Fraud Detection</h2><p>Kafka / LightGBM / PostgreSQL</p><p lang="en">Simulated card transactions stream through Kafka for fraud scoring. A dashboard displays the model results.</p><p lang="az">Simulyasiya edilmiş kart əməliyyatlarını Kafka üzərindən ötürüb LightGBM ilə riskini qiymətləndirdim.</p><p>Kafka → LightGBM → PostgreSQL → Streamlit</p><a data-group="DE" href="https://github.com/nihatrza/kafka-fraud-detection">GitHub ↗</a></article><article><h2>Crypto Trades</h2><p>Kafka / TimescaleDB / Parquet</p><p lang="en">Two consumers store Bitcoin and Ethereum trades for historical analysis and near-real-time monitoring.</p><p lang="az">İki Kafka istehlakçısı Bitcoin və Ethereum əməliyyatlarını tarixi təhlil və monitorinq üçün saxlayır.</p><p>Binance → Kafka → TimescaleDB + Parquet</p><a data-group="DE" href="https://github.com/nihatrza/realtime-crypto-pipeline">GitHub ↗</a></article><article><h2>Credit Risk</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore loan performance and credit exposure across a $304.62M portfolio.</p><p lang="az">304,62 milyon dollarlıq portfel üzrə kredit riskini və ödəniş göstəricilərini araşdırdım.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/credit-risk-analytics">GitHub ↗</a></article></section>
 <noscript><style>body{overflow:auto}#catalog[hidden]{display:block;margin:120px auto 0;width:92%}nav,#stage,#caption,footer,header button{display:none}#catalog p{font-size:16px}</style></noscript>
 <script>
 const projects=Array.from(document.querySelectorAll('#catalog article'),el=>{
@@ -117,10 +117,10 @@ function art(el,i,side=false){
  const iw=Number(img.getAttribute('width'))
  const mobile=side&&[1,2,12,13].includes(i)
  img.fetchPriority=side?'low':i===0?'high':'auto'
- img.sizes=side?'(max-width:767px) '+(60*iw/570)+'vw, '+(32*iw/570)+'vw':el===poster?'54vh':'(max-width:767px) 48vw, 26vw'
+ img.sizes=side?'(max-width:767px) '+(60*iw/570)+'vw, '+(32*iw/570)+'vw':el===poster?'54vh':i!==0&&(drag||s!==T||!el.isConnected)?'(max-width:767px) 132px, 26vw':'(max-width:767px) 48vw, 26vw'
  const file='media/'+(side?'s':'c')+i+'.v1.webp'
  img.srcset=side?(mobile?'media/small'+i+'.v1.webp '+Math.round(iw*448/570)+'w, '+file+' '+iw+'w':''):'media/m'+i+'.v1.webp 240w, '+file+' 379w'
- if(el!==poster&&!side&&i!==0&&(drag||s!==T))img.sizes='(max-width:767px) 132px, 26vw'
+
  const source=el.querySelector('source')
  if(source)source.srcset=i===0?'media/c0.v1.avif':''
  img.src=file
@@ -133,7 +133,7 @@ let prepGeneration=0
 function prepareNearby(){
  const generation=++prepGeneration
  if(navigator.connection?.saveData||document.hidden||sheet.open||aboutBox.open)return
- const plan=[[0,true],[1,false],[-1,false]]
+ const plan=[[1,false],[-1,false]]
  function step(){
   if(generation!==prepGeneration||!plan.length||s!==T)return
   const [offset,side]=plan.shift(),i=list[mod(Math.round(s)+offset,list.length)]
@@ -142,7 +142,7 @@ function prepareNearby(){
   const host=document.createElement('div')
   art(host,i,side)
   const img=host.firstChild
-  if(!side&&i!==0)img.sizes='(max-width:767px) 132px, 26vw'
+
   img.fetchPriority='low'
   prepared.set(key,img)
   if(prepared.size>7)prepared.delete(prepared.keys().next().value)
@@ -155,6 +155,7 @@ function scheduleNearby(){
  clearTimeout(prepTimer)
  prepTimer=setTimeout(prepareNearby,550)
 }
+const finePointer=matchMedia("(pointer:fine)")
 let queued=false,W=innerWidth,Y=innerHeight*.49
 function wake(){
  if(!queued){queued=true;requestAnimationFrame(frame)}
@@ -172,8 +173,7 @@ const tabObserver=new ResizeObserver(entries=>{
 })
 tabs.forEach(tab=>tabObserver.observe(tab))
 function size(){
- 
- W=innerWidth;Y=innerHeight*.49;H=stage.offsetHeight;w=H*.23;d=H*.735;pitch=w+.008*H
+ W=innerWidth;Y=innerHeight*.49;H=innerHeight<=540?innerHeight*.42:W<=767?Math.min(W*.6,innerHeight*.4):Math.min(W*.32,innerHeight*.56);w=H*.23;d=H*.735;pitch=w+.008*H
  moveBar()
  wake()
 }
@@ -184,8 +184,9 @@ function labels(){
  document.documentElement.lang=az?'az':'en';brand.textContent=tr('Nihat Rzaguluzada','Nihat Rzaquluzadə');roleName.textContent=tr('DATA ENGINEER','MƏLUMAT MÜHƏNDİSİ');city.textContent=tr('BAKU, AZ','BAKI, AZ');hint.textContent=tr('← DRAG TO EXPLORE →','← SÜRÜŞDÜRƏRƏK BAX →')
  prev.ariaLabel=tr('Previous project','Əvvəlki layihə');next.ariaLabel=tr('Next project','Növbəti layihə');stage.ariaLabel=tr('Projects','Layihələr')
  tabs.forEach((b,j)=>{b.textContent=tr(['ALL PROJECTS','DATA ENGINEERING','ANALYTICS & BI'][j],['BÜTÜN LAYİHƏLƏR','MƏLUMAT MÜHƏNDİSLİYİ','ANALİTİKA VƏ BI'][j]);b.setAttribute('aria-pressed',j===filter);b.onclick=()=>build(j)})
- for(const q of boxes)q.el.ariaLabel=title(q.i)
- active=-1;wake()
+ for(const q of boxes)if(q.i===0)q.el.ariaLabel=title(0)
+ if(active>=0)info.querySelector('h2').textContent=title(list[active])
+ wake()
 }
 function build(f){
  clearTimeout(timer)
@@ -200,7 +201,7 @@ function build(f){
 function newSlot(){
  const el=document.createElement('button')
  el.className='t'
- el.innerHTML='<i><img alt=""><em></em><strong hidden></strong></i><b><picture><source type="image/avif"><img alt=""></picture></b>'
+ el.innerHTML='<i lang="en"><img alt=""><em></em><strong hidden></strong></i><b><picture><source type="image/avif"><img alt=""></picture></b>'
  const [a,b]=el.children
  el.style.overflow='visible'
  const q={el,a,b,l:0}
@@ -244,7 +245,9 @@ function frame(now){
  }
  let dx=mx-W/2,dy=my-Y,hit=Math.abs(dx)<.55*d&&Math.abs(dy)<.55*H&&Math.abs(T-s)<.3&&over
  tilt+=((hit?dx/d*16:dx/W*5)-tilt)*ease(7);tx+=((hit?-dy/H*12:0)-tx)*ease(7)
+ if(finePointer.matches&&!reduce){
  cx+=(mx-cx)*ease(16);cy+=(my-cy)*ease(16);cursor.style.setProperty('--pos',cx+'px '+cy+'px');cursor.className=hit?'open':over?.closest('button,a')?'slim':'';let label=hit?tr('OPEN ↗','AÇ ↗'):'•';if(cursor.textContent!==label)cursor.textContent=label
+ }else{cx=mx;cy=my}
  let moving=s!==T||Math.abs(cx-mx)+Math.abs(cy-my)>.15||Math.abs(tilt-(hit?dx/d*16:dx/W*5))+Math.abs(tx-(hit?-dy/H*12:0))>.008
  for(let q of boxes){
  let {el,a,b,v,i}=q,r=q.r=v-s,u=Math.abs(r),x=r*pitch+(d-w-.038*H)*(u<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)/2)
@@ -268,7 +271,7 @@ function frame(now){
  q.tilt=tilt;q.tx=tx
  q.prev=r;q.prevLift=q.l;q.h=H
  el.style.transform='translate3d('+x+'px,'+(-H*(o*.025+q.l*.045))+'px,'+(.2*H*o)+'px) rotateZ('+(-4.5*o)+'deg) rotateX('+(reduce?0:tx*o)+'deg) rotateY('+((reduce?-90:tilt-90)*o)+'deg)'
- const layer=u<1?Math.round(100-u*4):90
+ const layer=u<.5?100:u<1?96:90
  if(q.z!==layer){el.style.zIndex=layer;q.z=layer}
  if(q.o!==o){
   a.style.setProperty('--shade',o*.55);b.style.setProperty('--shade',(1-o)*.5)
@@ -278,16 +281,34 @@ function frame(now){
  if(moving)wake()
 }
 for(const event of ['pointermove','pointerup','pointercancel','click','keydown','wheel'])addEventListener(event,wake,{passive:true})
-lang.onclick=()=>{az=!az;try{localStorage.setItem("vhsLang",az?"az":"en")}catch{}labels()}
+let requestedAZ,languageFrame
+lang.onclick=()=>{
+ requestedAZ=!(requestedAZ??az)
+ lang.setAttribute('aria-pressed',requestedAZ)
+ // Paint the selection first. Coalesce rapid toggles into a single language update.
+ cancelAnimationFrame(languageFrame)
+ languageFrame=requestAnimationFrame(()=>{
+  languageFrame=requestAnimationFrame(()=>{
+   if(requestedAZ===az)return
+   az=requestedAZ
+   labels()
+   idle(()=>{try{localStorage.setItem("vhsLang",az?"az":"en")}catch{}})
+  })
+ })
+}
 prev.onclick=()=>T=Math.round(T)-1;next.onclick=()=>T=Math.round(T)+1
 onkeydown=e=>{if(sheet.open||aboutBox.open)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();if(e.key==='Enter'&&e.target===document.body)openSheet()}
 addEventListener('wheel',e=>{if(sheet.open||aboutBox.open||e.ctrlKey)return;e.preventDefault();T+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?16:1)/pitch*.5;clearTimeout(timer);timer=setTimeout(()=>{T=Math.round(T);wake()},160)},{passive:false})
 stage.onclick=e=>{if(skip||e.target.closest('.t'))return;let x=e.clientX-innerWidth/2;if(Math.abs(x)<d*.54)openSheet();else T=Math.round(s)+Math.sign(x)*Math.max(1,Math.ceil((Math.abs(x)-d*.54)/(pitch*1.09)))}
-stage.addEventListener('pointerenter',prepareNearby)
+stage.addEventListener('pointerenter',()=>{if(!drag)scheduleNearby()})
 stage.onpointerdown=e=>{skip=false;drag=[e.clientX,T];clearTimeout(timer)}
-onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
+onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',finePointer.matches&&e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
 onpointerup=onpointercancel=()=>{if(drag){T=Math.round(T);drag=null;setTimeout(()=>skip=false,100)}}
 onresize=size
+new ResizeObserver(([entry])=>{
+ const h=entry.contentRect.height
+ if(h&&Math.abs(h-H)>.5){H=h;w=H*.23;d=H*.735;pitch=w+.008*H;wake()}
+}).observe(stage)
 let rect,origin
 function paper(back){
  const x=rect.left+rect.width/2-W/2,y=rect.top+rect.height/2-Y/.98
@@ -309,20 +330,27 @@ function openSheet(){
  poster.replaceChildren();art(poster,i)
  let items=['<code>'+pad(i+1)+' / '+tabs[p[1]==='DE'?1:2].textContent+'</code>','<h2>'+title(i)+'</h2>','<code>'+p[3]+'</code>','<p>'+tr(p[4],p[5])+'</p>','<p>'+p[6]+'</p>','<a target="_blank" href="https://github.com/nihatrza/'+p[2]+'">'+tr('View on GitHub','GitHub-da bax')+' ↗</a>']
  $('copy').innerHTML=items.map(v=>'<div><span>'+v+'</span></div>').join('')
- sheet.scrollTop=0
+ 
  if(reduce)return
  sheet.querySelectorAll('article span').forEach((v,j)=>v.animate([{transform:'translateY(110%)'},{transform:'none'}],{delay:620+j*75,duration:900,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'}))
  const image=poster.firstChild
  image.style.opacity=0
- import('./media/ink.v1.js').then(({reveal})=>{
-  if(image.isConnected)reveal(poster,image)
+ import('./media/ink.v2.js').then(({reveal})=>{
+  if(image.isConnected&&sheet.open&&!busy)reveal(poster,image)
  }).catch(()=>image.style.opacity=1)
  }
  if(reduce)populate()
  else requestAnimationFrame(()=>requestAnimationFrame(populate))
 }
 sheet.oncancel=e=>{e.preventDefault();closeBtn.click()}
-closeBtn.onclick=async()=>{if(busy)return;busy=true;await paper(true).finished;sheet.close();$('copy').replaceChildren();poster.replaceChildren();wake();busy=false;origin.focus({preventScroll:true})}
+closeBtn.onclick=async()=>{if(busy)return;busy=true
+ await paper(true).finished
+ sheet.close()
+ $('copy').replaceChildren()
+ poster.replaceChildren()
+ busy=false
+ wake()
+ if(document.activeElement!==origin)origin.focus({preventScroll:true})}
 sheet.addEventListener('close',wake)
 const aboutBox=$("about")
 aboutBox.addEventListener('close',wake)
