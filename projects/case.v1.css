@@ -1,0 +1,36 @@
+@font-face{font-family:Shelf;src:url(../media/sans.v1.woff2);font-weight:700 900;font-display:swap}
+*{box-sizing:border-box}
+html:lang(en) [lang=az],html:lang(az) [lang=en]{display:none}
+body{--blue:#141fff;max-width:1240px;margin:auto;padding:0 5%;background:#f9ecda;color:#16130f;font:700 16px Shelf,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:url(../media/paper.v1.webp);z-index:5}
+header,footer,a,.stat,.flow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:22px 0;border-bottom:2px solid}
+footer{border-top:2px solid;border-bottom:none;margin-top:6vw}
+button,a{font:inherit;color:inherit;background:none;text-decoration:none;cursor:pointer}
+button{border:1px solid;border-radius:32px;padding:10px 16px}
+a:hover,button:hover{color:var(--blue)}
+main{display:grid;grid-template-columns:32% 1fr;align-items:start;gap:10%;margin:6vw 0}
+aside{position:sticky;top:52px}
+img{width:100%;height:auto;transform:rotate(-4deg);box-shadow:-7px 10px 0 #442c19,0 18px 27px #31190966;border-radius:2%}
+.github{margin-top:40px;padding:15px 20px;color:white;background:var(--blue);justify-content:center}
+.github:hover{background:black;color:white}
+.tag,footer,.ref,.flow{font:bold 14px/1.4 monospace}
+.tag,.ref,.stat strong{color:#1225c7}
+h1{font-size:clamp(40px,6.3vw,88px);line-height:.96;letter-spacing:-.055em;margin:18px 0 26px;overflow-wrap:anywhere}
+.stat{justify-content:flex-start;flex-wrap:wrap;gap:4px 16px}
+.stat strong{font-size:clamp(32px,3.4vw,52px);letter-spacing:-.045em}
+.ref{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+section{border-top:1px solid #362c2377;margin-top:32px;padding-top:22px}
+h2{margin:0;font-size:24px;letter-spacing:-.03em}
+p{font:normal 20px/1.52 Georgia,serif;margin:10px 0 0}
+.flow{margin-top:20px;flex-direction:column;gap:0;text-align:center}
+.flow b{display:block;border:1px solid;padding:9px;width:100%;background:#fff5e466}
+.flow i{height:21px;width:1px;background:currentColor;position:relative}
+.flow i:after{content:'';position:absolute;bottom:2px;left:-3px;width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg)}
+.split{width:100%;display:flex;gap:6px}
+@media(max-width:740px){
+header,footer{font-size:13px;padding:14px 0}button{padding:10px}
+main{display:block}aside{position:static;display:flex;align-items:center;justify-content:space-between;margin:24px 4% 34px}
+img{width:28%}.github{margin:0;font-size:14px;padding:13px}
+.tag{font-size:12px}p{font-size:18px}section{margin-top:24px}
+}

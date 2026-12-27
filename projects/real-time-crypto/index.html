@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-Time Crypto | Nihat Rzaguluzada</title>
+<meta name="description" content="Streamlit displays the latest automated quality report. The checks cover missing values, duplicates, invalid prices and quantities, unexpected symbols, timestamps and market coverage.">
+<link rel="stylesheet" href="../case.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script>
+</head>
+<body>
+<header><a href="../../?tape=12"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h19" stroke="currentColor" fill="none" stroke-width="2"/></svg><span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a>
+<button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img width="379" height="504" fetchpriority="high" src="../../media/c12.v1.webp" alt="">
+<a class="github" href="https://github.com/nihatrza/realtime-crypto-pipeline"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></aside>
+<article>
+<div class="tag">VHS / #13 &nbsp; · &nbsp; <span lang="en">DATA ENGINEERING</span><span lang="az">MƏLUMAT MÜHƏNDİSLİYİ</span></div>
+<h1>Real-Time Crypto</h1>
+<div class="stat"><strong><span lang="en">2</span><span lang="az">2</span></strong><span lang="en">independent Kafka consumers</span><span lang="az">müstəqil Kafka istehlakçısı</span></div>
+<a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L261-L268">README · L261–268</a>
+<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">How can one feed of BTCUSDT and ETHUSDT trades support both live monitoring and historical queries?</span><span lang="az">BTCUSDT və ETHUSDT əməliyyatlarının eyni axınından həm canlı monitorinq, həm də tarixi təhlil üçün necə istifadə etmək olar?</span></p><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L83-L100">README · L83–100</a></section>
+<section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">I sent Binance trades to the crypto-trades topic. One consumer writes to TimescaleDB, while the other stores Parquet files for DuckDB queries. Each group tracks its own progress.</span><span lang="az">Binance əməliyyatlarını Kafka-nın crypto-trades mövzusuna ötürdüm. Bir istehlakçı məlumatları TimescaleDB-yə yazır, digəri DuckDB sorğuları üçün Parquet fayllarında saxlayır. Hər qrup oxuduğu qeydlərin mövqeyini ayrıca izləyir.</span></p><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L261-L282">README · L261–282</a></section>
+<section><h2><span lang="en">Architecture &amp; tools</span><span lang="az">Arxitektura və alətlər</span></h2><div class="flow"><b>Binance WebSocket</b><i aria-hidden="true"></i><b>Python · Kafka</b><i aria-hidden="true"></i><div class="split"><b>TimescaleDB</b><b>Parquet → DuckDB</b></div><i aria-hidden="true"></i><b>Streamlit</b></div><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L117-L161">README · L117–161</a></section>
+<section><h2><span lang="en">Result</span><span lang="az">Nəticə</span></h2><p><span lang="en">Streamlit displays the latest automated quality report. The checks cover missing values, duplicates, invalid prices and quantities, unexpected symbols, timestamps and market coverage.</span><span lang="az">Streamlit son avtomatik keyfiyyət hesabatını göstərir. Yoxlamalar boş və təkrarlanan qeydləri, etibarsız qiymət və miqdarları, gözlənilməyən ticarət cütlərini, vaxt uyğunsuzluqlarını və məlumat əhatəsini nəzərdən keçirir.</span></p><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L493-L520">README · L493–520</a></section>
+</article>
+</main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer>
+</body></html>

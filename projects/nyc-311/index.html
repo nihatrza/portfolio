@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC 311 | Nihat Rzaguluzada</title>
+<meta name="description" content="Of all requests, 44,661,226 had valid durations. Their median resolution time was 22.99 hours.">
+<link rel="stylesheet" href="../case.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script>
+</head>
+<body>
+<header><a href="../../?tape=10"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h19" stroke="currentColor" fill="none" stroke-width="2"/></svg><span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a>
+<button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img width="379" height="504" fetchpriority="high" src="../../media/c10.v1.webp" alt="">
+<a class="github" href="https://github.com/nihatrza/nyc-311-data-engineering"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></aside>
+<article>
+<div class="tag">VHS / #11 &nbsp; · &nbsp; <span lang="en">DATA ENGINEERING</span><span lang="az">MƏLUMAT MÜHƏNDİSLİYİ</span></div>
+<h1>NYC 311</h1>
+<div class="stat"><strong><span lang="en">45,904,641</span><span lang="az">45 904 641</span></strong><span lang="en">service requests</span><span lang="az">xidmət müraciəti</span></div>
+<a class="ref" href="https://github.com/nihatrza/nyc-311-data-engineering/blob/77d19e7e10e73d3ceeb0dab01e6c42c44a5b80c0/README.md?plain=1#L101-L110">README · L101–110</a>
+<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">Some requests appeared to close before they were opened. Including those timestamps would distort the measured resolution time.</span><span lang="az">Bəzi müraciətlərdə bağlanma tarixi yaradılma tarixindən əvvələ düşürdü. Bu qeydlər həll müddəti hesablamasını təhrif edə bilərdi.</span></p><a class="ref" href="https://github.com/nihatrza/nyc-311-data-engineering/blob/77d19e7e10e73d3ceeb0dab01e6c42c44a5b80c0/README.md?plain=1#L347-L381">README · L347–381</a></section>
+<section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">I standardized the two NYC Open Data extracts with Polars, saved the cleaned rows as Parquet and built a DuckDB warehouse. Quality checks flag inconsistent dates before reporting.</span><span lang="az">NYC Open Data-dan götürdüyüm iki məlumat dəstini Polars ilə eyni formata saldım. Təmizlənmiş qeydləri Parquet formatında saxladım və DuckDB-də məlumat anbarı qurdum. Yoxlamalar hesabatdan əvvəl uyğunsuz tarixləri aşkarlayır.</span></p><a class="ref" href="https://github.com/nihatrza/nyc-311-data-engineering/blob/77d19e7e10e73d3ceeb0dab01e6c42c44a5b80c0/README.md?plain=1#L222-L254">README · L222–254</a></section>
+<section><h2><span lang="en">Architecture &amp; tools</span><span lang="az">Arxitektura və alətlər</span></h2><div class="flow"><b>NYC Open Data</b><i aria-hidden="true"></i><b>S3</b><i aria-hidden="true"></i><b>Polars · Parquet</b><i aria-hidden="true"></i><b>DuckDB</b><i aria-hidden="true"></i><b>Superset</b></div><a class="ref" href="https://github.com/nihatrza/nyc-311-data-engineering/blob/77d19e7e10e73d3ceeb0dab01e6c42c44a5b80c0/README.md?plain=1#L127-L179">README · L127–179</a></section>
+<section><h2><span lang="en">Result</span><span lang="az">Nəticə</span></h2><p><span lang="en">Of all requests, 44,661,226 had valid durations. Their median resolution time was 22.99 hours.</span><span lang="az">44 661 226 müraciətin həll müddətini düzgün hesablamaq mümkün idi. Həmin müraciətlər üzrə median həll müddəti 22,99 saat oldu.</span></p><a class="ref" href="https://github.com/nihatrza/nyc-311-data-engineering/blob/77d19e7e10e73d3ceeb0dab01e6c42c44a5b80c0/README.md?plain=1#L398-L408">README · L398–408</a></section>
+</article>
+</main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer>
+</body></html>

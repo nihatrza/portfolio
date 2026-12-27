@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC Ride-Hailing | Nihat Rzaguluzada</title>
+<meta name="description" content="Passengers tipped on 24.21% of trips with waits under two minutes and 17.23% of trips with waits of five to ten minutes.">
+<link rel="stylesheet" href="../case.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script>
+</head>
+<body>
+<header><a href="../../?tape=1"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h19" stroke="currentColor" fill="none" stroke-width="2"/></svg><span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a>
+<button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img width="379" height="504" fetchpriority="high" src="../../media/c1.v1.webp" alt="">
+<a class="github" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></aside>
+<article>
+<div class="tag">VHS / #02 &nbsp; · &nbsp; <span lang="en">DATA ENGINEERING</span><span lang="az">MƏLUMAT MÜHƏNDİSLİYİ</span></div>
+<h1>NYC Ride-Hailing</h1>
+<div class="stat"><strong><span lang="en">243.5M+</span><span lang="az">243,5 mln+</span></strong><span lang="en">Uber and Lyft trips · 2025</span><span lang="az">Uber və Lyft səfəri · 2025</span></div>
+<a class="ref" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025/blob/8aa8ed363b2746c318ca2a0a1e4b2a1e571792b5/README.md?plain=1#L55-L66">README · L55–66</a>
+<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">Were passengers more likely to tip when the car arrived sooner? I compared New York City trips by the time between request and pickup.</span><span lang="az">Avtomobil daha tez gələndə sərnişinlər daha çox bəxşiş verirdilərmi? Nyu-York səfərlərini sifarişlə sərnişinin götürülməsi arasındakı müddətə görə qruplaşdırdım.</span></p><a class="ref" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025/blob/8aa8ed363b2746c318ca2a0a1e4b2a1e571792b5/README.md?plain=1#L362-L394">README · L362–394</a></section>
+<section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">I cleaned TLC Parquet files with Polars and loaded a star schema into DuckDB. SQL grouped trips by wait time so I could compare the share of trips with a tip.</span><span lang="az">TLC-nin Parquet fayllarını Polars ilə təmizlədim və DuckDB-də ulduz sxemi qurdum. SQL ilə səfərləri gözləmə müddətinə görə qruplaşdırıb hər qrupda bəxşiş verilən səfərlərin payını müqayisə etdim.</span></p><a class="ref" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025/blob/8aa8ed363b2746c318ca2a0a1e4b2a1e571792b5/README.md?plain=1#L234-L264">README · L234–264</a></section>
+<section><h2><span lang="en">Architecture &amp; tools</span><span lang="az">Arxitektura və alətlər</span></h2><div class="flow"><b>TLC · Parquet</b><i aria-hidden="true"></i><b>Polars</b><i aria-hidden="true"></i><b>DuckDB · SQL</b><i aria-hidden="true"></i><b>Power BI</b></div><a class="ref" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025/blob/8aa8ed363b2746c318ca2a0a1e4b2a1e571792b5/README.md?plain=1#L160-L169">README · L160–169</a></section>
+<section><h2><span lang="en">Result</span><span lang="az">Nəticə</span></h2><p><span lang="en">Passengers tipped on 24.21% of trips with waits under two minutes and 17.23% of trips with waits of five to ten minutes.</span><span lang="az">Gözləmə müddəti iki dəqiqədən az olanda səfərlərin 24,21%-də, 5–10 dəqiqə olanda isə 17,23%-də bəxşiş verildi.</span></p><a class="ref" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025/blob/8aa8ed363b2746c318ca2a0a1e4b2a1e571792b5/README.md?plain=1#L391-L396">README · L391–396</a></section>
+</article>
+</main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer>
+</body></html>
