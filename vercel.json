@@ -1,0 +1,1 @@
+{"headers":[{"source":"/media/:asset([a-z0-9]+\\.v[0-9]+\\.(?:webp|avif|woff2|js))","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
