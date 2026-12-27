@@ -51,6 +51,10 @@ html[lang=en] #lang span:first-child,html[lang=az] #lang span:last-child{color:w
 @media(max-width:850px){header{flex-wrap:wrap;font-size:12px}header div{gap:14px}#lang span{padding:6px 9px}#about[open]{display:block;padding:64px 22px 30px}#about svg{width:104px;display:block;margin:0 auto 24px}#about p{font-size:16px}}
 @media(max-width:600px){header div{width:100%;justify-content:space-between;gap:3px}header{gap:7px;top:12px}nav{top:max(129px,calc(49% - var(--h)/2 - 64px))}}
 @media(max-height:540px){header{flex-wrap:nowrap;top:1%}header div{width:auto;gap:9px}nav{top:18%}}
+#stage{contain:layout style}
+#info{contain:layout style}
+#sheet{contain:strict}
+#sheet::backdrop{background:transparent}
 </style>
 <header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub ↗</a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn ↗</a><button id=lang><span>EN</span><span>AZ</span></button></div></header>
 <nav><i id=bar></i><button aria-pressed="true">ALL PROJECTS</button><button>DATA ENGINEERING</button><button>ANALYTICS &amp; BI</button></nav>
@@ -76,58 +80,82 @@ const projects=Array.from(document.querySelectorAll('#catalog article'),el=>{
 const $=x=>document.getElementById(x),tabs=[...document.querySelectorAll('nav button')],mod=(a,n)=>(a%n+n)%n,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, pad=n=>('0'+n).slice(-2)
 let az=false,filter=0,list=[],boxes=[],s=0,T=0,H,w,d,pitch,active=-1,drag=null,skip=false,mx=0,my=0,cx=0,cy=0,tilt=-2.5,tx=0,last=0,over=null,timer,busy=false
 const tr=(a,b)=>az?b:a,ids=projects.map((_,i)=>i),sp=[0,1089,1201,1347,1486,0,0,0,0,0,52,190,330,466]
+// Keep face nodes mounted. Only recycled slots get a new source.
 function art(el,i,side=false){
- const img=new Image()
- let faceNode=img
- if(!side&&el!==poster&&!drag&&s===T){
-  const picture=document.createElement('picture'),source=document.createElement('source')
-  source.type='image/avif'
-  source.srcset='media/c'+i+'.v1.avif'
-  picture.append(source,img)
-  faceNode=picture
- }
+ const img=el.querySelector('img')||new Image()
+ if(img.dataset.face===String(i))return
+ img.dataset.face=i
  img.alt=''
  img.width=side?(i===1?103:i===13?110:sp[i]?127:122):379
  img.height=side?(sp[i]?570:512):504
  img.decoding='async'
  if(el!==poster){
-  const ratio=img.width/img.height,face=side?.23:.735
+  const ratio=Number(img.getAttribute("width"))/Number(img.getAttribute("height")),face=side?.23:.735
   img.style.width=100*ratio/face+'%'
   img.style.transformOrigin='left'
   img.style.transform='scaleX('+face/ratio+')'
  }
- if(!side){
-  img.fetchPriority=i===0?'high':'auto'
-  if(!heroReady)img.onload=img.onerror=ready
-  img.sizes=el===poster?'54vh':'(max-width:767px) 48vw, 26vw'
-  img.srcset='media/m'+i+'.v1.webp 240w, media/c'+i+'.v1.webp 379w'
- }
- if(side){
-  img.fetchPriority='low'
-  if([1,2,12,13].includes(i)){
-   // Preserve aspect and density on larger screens and high-DPR devices.
-   const narrow=Math.round(img.width*448/570)
-   img.sizes='(max-width:767px) '+(60*img.width/570)+'vw, '+(32*img.width/570)+'vw'
-   img.srcset='media/small'+i+'.v1.webp '+narrow+'w, media/s'+i+'.v1.webp '+img.width+'w'
-  }
- }
- img.src='media/'+(side?'s':'c')+i+'.v1.webp'
- el.prepend(faceNode)
+ const iw=Number(img.getAttribute('width'))
+ const mobile=side&&[1,2,12,13].includes(i)
+ img.fetchPriority=side?'low':i===0?'high':'auto'
+ img.sizes=side?'(max-width:767px) '+(60*iw/570)+'vw, '+(32*iw/570)+'vw':el===poster?'54vh':'(max-width:767px) 48vw, 26vw'
+ const file='media/'+(side?'s':'c')+i+'.v1.webp'
+ img.srcset=side?(mobile?'media/small'+i+'.v1.webp '+Math.round(iw*448/570)+'w, '+file+' '+iw+'w':''):'media/m'+i+'.v1.webp 240w, '+file+' 379w'
+ if(el!==poster&&!side&&i!==0&&(drag||s!==T))img.sizes='(max-width:767px) 132px, 26vw'
+ const source=el.querySelector('source')
+ if(source)source.srcset=i===0?'media/c0.v1.avif':''
+ img.src=file
+ if(!img.parentNode)el.prepend(img)
 }
-let heroReady=false,waiting=[]
-function ready(){
- heroReady=true
- waiting.splice(0).forEach(show=>show())
+// Decode only nearby faces during idle time. Keep the initial navigation independent.
+const prepared=new Map()
+const idle=fn=>'requestIdleCallback' in window?requestIdleCallback(fn):setTimeout(fn,80)
+let prepGeneration=0
+function prepareNearby(){
+ const generation=++prepGeneration
+ if(navigator.connection?.saveData||document.hidden||sheet.open||aboutBox.open)return
+ const plan=[[0,true],[1,false],[-1,false]]
+ function step(){
+  if(generation!==prepGeneration||!plan.length||s!==T)return
+  const [offset,side]=plan.shift(),i=list[mod(Math.round(s)+offset,list.length)]
+  const key=(side?'s':'c')+i
+  if(prepared.has(key)){idle(step);return}
+  const host=document.createElement('div')
+  art(host,i,side)
+  const img=host.firstChild
+  if(!side&&i!==0)img.sizes='(max-width:767px) 132px, 26vw'
+  img.fetchPriority='low'
+  prepared.set(key,img)
+  if(prepared.size>7)prepared.delete(prepared.keys().next().value)
+  img.decode().catch(()=>prepared.delete(key)).finally(()=>idle(step))
+ }
+ idle(step)
+}
+let prepTimer
+function scheduleNearby(){
+ clearTimeout(prepTimer)
+ prepTimer=setTimeout(prepareNearby,550)
 }
 let queued=false,W=innerWidth,Y=innerHeight*.49
 function wake(){
  if(!queued){queued=true;requestAnimationFrame(frame)}
 }
-function size(){
- const width=tabs[filter].offsetWidth,left=tabs[filter].offsetLeft
- W=innerWidth;Y=innerHeight*.49;H=stage.offsetHeight;w=H*.23;d=H*.735;pitch=w+.008*H
+// Tab sizes arrive after layout. A click never measures mutated content.
+const widths=[0,0,0]
+function moveBar(){
+ const left=widths.slice(0,filter).reduce((sum,w)=>sum+w,0)
  bar.style.width='100px'
- bar.style.transform='translateX('+left+'px) scaleX('+width/100+')'
+ bar.style.transform='translateX('+left+'px) scaleX('+widths[filter]/100+')'
+}
+const tabObserver=new ResizeObserver(entries=>{
+ for(const e of entries)widths[tabs.indexOf(e.target)]=e.borderBoxSize[0].inlineSize
+ moveBar()
+})
+tabs.forEach(tab=>tabObserver.observe(tab))
+function size(){
+ 
+ W=innerWidth;Y=innerHeight*.49;H=stage.offsetHeight;w=H*.23;d=H*.735;pitch=w+.008*H
+ moveBar()
  wake()
 }
 function title(i){return i?projects[i][0]:tr('Azerbaijan Aviation Pipeline','Azərbaycan Aviasiya Məlumat Axını')}
@@ -137,24 +165,42 @@ function labels(){
  document.documentElement.lang=az?'az':'en';brand.textContent=tr('Nihat Rzaguluzada','Nihat Rzaquluzadə');roleName.textContent=tr('DATA ENGINEER','MƏLUMAT MÜHƏNDİSİ');city.textContent=tr('BAKU, AZ','BAKI, AZ');hint.textContent=tr('← DRAG TO EXPLORE →','← SÜRÜŞDÜRƏRƏK BAX →')
  prev.ariaLabel=tr('Previous project','Əvvəlki layihə');next.ariaLabel=tr('Next project','Növbəti layihə');stage.ariaLabel=tr('Projects','Layihələr')
  tabs.forEach((b,j)=>{b.textContent=tr(['ALL PROJECTS','DATA ENGINEERING','ANALYTICS & BI'][j],['BÜTÜN LAYİHƏLƏR','MƏLUMAT MÜHƏNDİSLİYİ','ANALİTİKA VƏ BI'][j]);b.setAttribute('aria-pressed',j===filter);b.onclick=()=>build(j)})
- size();active=-1
+ for(const q of boxes)q.el.ariaLabel=title(q.i)
+ active=-1;wake()
 }
 function build(f){
- clearTimeout(timer);let old=list[active]||0;filter=f;list=ids.filter(i=>!f||projects[i][1]===(f===1?'DE':'BI'));s=T=Math.max(0,list.indexOf(old));stage.replaceChildren();labels()
- boxes=[]
+ clearTimeout(timer)
+ const old=list[active]??0
+ filter=f
+ list=ids.filter(i=>!f||projects[i][1]===(f===1?'DE':'BI'))
+ s=T=Math.max(0,list.indexOf(old));active=-1
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===filter))
+ moveBar()
+ wake()
 }
-function tape(v){
- const i=list[mod(v,list.length)],el=document.createElement('button')
+function newSlot(){
+ const el=document.createElement('button')
  el.className='t'
- el.innerHTML='<i><em>#'+pad(i+1)+'</em></i><b></b>'
+ el.innerHTML='<i><img alt=""><em></em><strong hidden></strong></i><b><picture><source type="image/avif"><img alt=""></picture></b>'
  const [a,b]=el.children
- if(!sp[i])a.innerHTML+='<strong>'+projects[i][0]+'</strong>'
- el.style.overflow="visible"
- const box={el,a,b,v,i,l:0}
- el.onclick=()=>{if(skip)return;if(Math.abs(box.r)<.5)openSheet();else{T=v;wake()}}
- el.ariaLabel=title(i)
+ el.style.overflow='visible'
+ const q={el,a,b,l:0}
+ el.onclick=()=>{if(skip)return;if(Math.abs(q.r)<.5)openSheet();else{T=q.v;wake()}}
  stage.append(el)
- return box
+ return q
+}
+function bind(q,v){
+ const i=list[mod(v,list.length)]
+ q.v=v
+ if(q.i===i)return
+ q.i=i
+ q.el.ariaLabel=title(i)
+ q.a.children[1].textContent='#'+pad(i+1)
+ q.a.lastChild.hidden=!!sp[i]
+ if(!sp[i])q.a.lastChild.textContent=projects[i][0]
+ q.l=0
+ q.prev=NaN
+ q.side=q.front=false;q.full=-1
 }
 function frame(now){
  queued=false
@@ -164,22 +210,17 @@ function frame(now){
  if(aboutBox.open||sheet.open)return
  s+=(T-s)*ease(drag?18:5.2);if(Math.abs(T-s)<.0001)s=T
  const n=list.length,center=Math.round(s)
- const range=Math.max(1,Math.ceil((W*.5/(1+d/4100)-(d-.038*H)*.5)/pitch))+(s!==T?1:0)
- if(!boxes.length||boxes[0].v!==center-range||boxes.length!==range*2+1){
- const old=new Map(boxes.map(q=>[q.v,q]))
- boxes=[]
- for(let k=-range;k<=range;k++){
-  const v=center+k,q=old.get(v)||tape(v)
-  old.delete(v)
-  boxes.push(q)
- }
- old.forEach(q=>q.el.remove())
- }
+ const range=Math.max(1,Math.ceil((W*.5/(1+d/4100)-(d-.038*H)*.5)/pitch))
+ const radius=range+1
+ // A circular pool with one overscan slot per edge. Resize only on viewport changes.
+ while(boxes.length<radius*2+1)boxes.push(newSlot())
+ while(boxes.length>radius*2+1)boxes.pop().el.remove()
+ for(let v=center-radius;v<=center+radius;v++)bind(boxes[mod(v,boxes.length)],v)
  let id=mod(Math.round(s),n)
  if(active!==id){
  const first=active<0&&id===0&&!filter&&!az&&info.querySelector('h2')?.textContent===title(0)&&count.textContent==='01 / 14'
- active=id;
- if(!first){let i=list[id];info.innerHTML='<div><h2>'+title(i)+'</h2><div id=tech>'+projects[i][3]+'</div></div>';if(!reduce)info.firstChild.animate([{transform:'translateY('+(T<s?-105:105)+'%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});count.textContent=pad(id+1)+' / '+pad(n)}
+ active=id; if(over)scheduleNearby();
+ if(!first){let i=list[id];info.querySelector('h2').textContent=title(i);$('tech').textContent=projects[i][3];if(!reduce)info.firstChild.animate([{transform:'translateY('+(T<s?-105:105)+'%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});count.textContent=pad(id+1)+' / '+pad(n)}
  else if(!reduce)info.firstChild.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})
  }
  let dx=mx-W/2,dy=my-Y,hit=Math.abs(dx)<.55*d&&Math.abs(dy)<.55*H&&Math.abs(T-s)<.3&&over
@@ -188,13 +229,17 @@ function frame(now){
  let moving=s!==T||Math.abs(cx-mx)+Math.abs(cy-my)>.15||Math.abs(tilt-(hit?dx/d*16:dx/W*5))+Math.abs(tx-(hit?-dy/H*12:0))>.008
  for(let q of boxes){
  let {el,a,b,v,i}=q,r=q.r=v-s,u=Math.abs(r),x=r*pitch+(d-w-.038*H)*(u<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)/2)
- if((u<1||s!==T&&u<1.6)&&!b.firstChild)art(b,i)
- if(u>.001&&!q.side){
-    q.side=true
-    const attach=()=>{if(el.isConnected)art(a,i,true)}
-    if(heroReady||s!==T)attach()
-    else waiting.push(attach)
-  }
+ if(u>range+.5){
+  if(!el.hidden){el.hidden=true;q.prev=NaN;el.tabIndex=-1;q.selected=false;el.setAttribute('aria-hidden','true')}
+  continue
+ }
+ if(el.hidden)el.hidden=false
+ if(u<1&&!q.front){art(b,i);q.front=true}
+ if(u===0&&q.front&&i!==0&&q.full!==i){
+  b.querySelector('img').sizes='(max-width:767px) 48vw, 26vw'
+  q.full=i
+ }
+ if(u>.001&&!q.side){art(a,i,true);q.side=true}
  let z=Math.max(0,1-u),o=z*z*(3-2*z);q.l+=((el.contains(over)&&u>.5?1:0)-q.l)*ease(12)
  if(q.l>.001&&q.l<.999)moving=true
  if(q.selected!==(v===center)){
@@ -214,28 +259,38 @@ function frame(now){
  if(moving)wake()
 }
 for(const event of ['pointermove','pointerup','pointercancel','click','keydown','wheel'])addEventListener(event,wake,{passive:true})
-lang.onclick=()=>{az=!az;try{localStorage.setItem("vhsLang",az?"az":"en")}catch{}build(filter)}
+lang.onclick=()=>{az=!az;try{localStorage.setItem("vhsLang",az?"az":"en")}catch{}labels()}
 prev.onclick=()=>T=Math.round(T)-1;next.onclick=()=>T=Math.round(T)+1
 onkeydown=e=>{if(sheet.open||aboutBox.open)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();if(e.key==='Enter'&&e.target===document.body)openSheet()}
 addEventListener('wheel',e=>{if(sheet.open||aboutBox.open||e.ctrlKey)return;e.preventDefault();T+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?16:1)/pitch*.5;clearTimeout(timer);timer=setTimeout(()=>{T=Math.round(T);wake()},160)},{passive:false})
 stage.onclick=e=>{if(skip||e.target.closest('.t'))return;let x=e.clientX-innerWidth/2;if(Math.abs(x)<d*.54)openSheet();else T=Math.round(s)+Math.sign(x)*Math.max(1,Math.ceil((Math.abs(x)-d*.54)/(pitch*1.09)))}
+stage.addEventListener('pointerenter',prepareNearby)
 stage.onpointerdown=e=>{skip=false;drag=[e.clientX,T];clearTimeout(timer)}
 onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
 onpointerup=onpointercancel=()=>{if(drag){T=Math.round(T);drag=null;setTimeout(()=>skip=false,100)}}
 onresize=size
 let rect,origin
 function paper(back){
- const x=rect.left+rect.width/2-innerWidth/2,y=rect.top+rect.height/2-innerHeight/2
- const a={transform:'translate('+x+'px,'+y+'px) rotate(-4.5deg) scale('+rect.width/innerWidth+','+rect.height/innerHeight+')'},b={transform:'none'}
+ const x=rect.left+rect.width/2-W/2,y=rect.top+rect.height/2-Y/.98
+ const a={transform:'translate('+x+'px,'+y+'px) rotate(-4.5deg) scale('+rect.width/W+','+rect.height/(Y/.49)+')'},b={transform:'none'}
  return sheet.animate(back?[b,a]:[a,b],{duration:reduce?1:back?850:1050,easing:'cubic-bezier(.76,0,.18,1)'})
 }
+let opening=0
 function openSheet(){
- if(sheet.open||busy)return
- clearTimeout(timer);T=Math.round(s);let i=list[active],p=projects[i];origin=boxes.find(q=>Math.abs(q.r)<.501).el;rect=origin.lastChild.getBoundingClientRect();document.body.classList.remove('fine')
- closeBtn.textContent=tr('← CLOSE','← BAĞLA');sheet.ariaLabel=title(i);poster.replaceChildren();art(poster,i)
+ if(sheet.open||busy||active<0)return
+ clearTimeout(timer);T=Math.round(s);let i=list[active],p=projects[i];origin=boxes[mod(T,boxes.length)].el;rect={width:d*1.12,height:H*1.11,left:W/2-d*.56,top:Y-H*.58};document.body.classList.remove('fine')
+ closeBtn.textContent=tr('← CLOSE','← BAĞLA')
+ sheet.ariaLabel=title(i)
+ // Start with the paper, populate only the currently open sheet after first paint.
+ const token=++opening
+ sheet.showModal()
+ paper(false)
+ const populate=()=>{
+ if(!sheet.open||token!==opening||busy)return
+ poster.replaceChildren();art(poster,i)
  let items=['<code>'+pad(i+1)+' / '+tabs[p[1]==='DE'?1:2].textContent+'</code>','<h2>'+title(i)+'</h2>','<code>'+p[3]+'</code>','<p>'+tr(p[4],p[5])+'</p>','<p>'+p[6]+'</p>','<a target="_blank" href="https://github.com/nihatrza/'+p[2]+'">'+tr('View on GitHub','GitHub-da bax')+' ↗</a>']
  $('copy').innerHTML=items.map(v=>'<div><span>'+v+'</span></div>').join('')
- sheet.showModal();sheet.scrollTop=0;paper(false)
+ sheet.scrollTop=0
  if(reduce)return
  sheet.querySelectorAll('article span').forEach((v,j)=>v.animate([{transform:'translateY(110%)'},{transform:'none'}],{delay:620+j*75,duration:900,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'}))
  const image=poster.firstChild
@@ -243,9 +298,12 @@ function openSheet(){
  import('./media/ink.v1.js').then(({reveal})=>{
   if(image.isConnected)reveal(poster,image)
  }).catch(()=>image.style.opacity=1)
+ }
+ if(reduce)populate()
+ else requestAnimationFrame(()=>requestAnimationFrame(populate))
 }
 sheet.oncancel=e=>{e.preventDefault();closeBtn.click()}
-closeBtn.onclick=async()=>{if(busy)return;busy=true;await paper(true).finished;sheet.close();wake();busy=false;origin.focus({preventScroll:true})}
+closeBtn.onclick=async()=>{if(busy)return;busy=true;await paper(true).finished;sheet.close();$('copy').replaceChildren();poster.replaceChildren();wake();busy=false;origin.focus({preventScroll:true})}
 sheet.addEventListener('close',wake)
 const aboutBox=$("about")
 aboutBox.addEventListener('close',wake)
@@ -262,5 +320,5 @@ bio.onclick=()=>{
 $('dismiss').onclick=()=>aboutBox.close()
 aboutBox.onclick=e=>{if(e.target===aboutBox){let b=aboutBox.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)aboutBox.close()}}
 try{az=localStorage.getItem('vhsLang')==='az'}catch{}
-build(0);document.fonts.ready.then(size)
+size();labels();build(0)
 </script></html>
