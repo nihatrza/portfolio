@@ -100,12 +100,35 @@ header div{gap:clamp(10px,1.6vw,34px)}
  header div>a:not(.action){display:none}
  nav{top:21%}nav button{padding:5px 8px}
 }
+#actions{inset:0;margin:auto;width:min(94vw,480px);height:fit-content;max-height:92svh;padding:26px;display:none;border:1px solid;border-radius:12px;box-shadow:0 15px 42px #25160344}
+#actions[open]{display:block}
+#actions::backdrop{background:#211b1699}
+#actions h2{font-size:30px;margin:0 0 18px}
+#actions button{position:static;background:none}
+#actions #exitAction{position:absolute;left:auto;right:18px;top:18px;border-radius:50%;font-size:21px;width:42px;height:42px;padding:0}
+#actions .row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 0;border-top:1px solid #211b1640}
+#actions a,#actions #copyMail{font:700 15px Shelf,Arial,sans-serif;padding:12px;border-radius:6px;text-align:center}
+#actions .primary,#actions #copyMail:hover,#actions #exitAction:hover{background:var(--blue);color:white;border:1px solid var(--blue)}
+#actions .primary:hover{background:#17110c}
+#actions h3{margin:0 0 8px;font-size:18px}
+#mailAddress{user-select:all;overflow-wrap:anywhere;font:16px monospace;display:block;margin-bottom:16px}
+#feedback{font:700 14px Shelf,Arial,sans-serif;min-height:20px}
+@media(max-width:440px){#actions{padding:20px}#actions a,#actions #copyMail{font-size:14px;padding:12px 8px}}
 </style>
-<header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small><p id="value">I build pipelines for flight, city and market data.</p></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><button class="action" disabled>CV</button><button id="contact" class="action" disabled>Contact</button><button id=lang><span>EN</span><span>AZ</span></button></div></header>
+<header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small><p id="value">I build pipelines for flight, city and market data.</p></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><button class="action" id="cv" aria-haspopup="dialog">CV</button><button id="contact" class="action" aria-haspopup="dialog">Contact</button><button id=lang><span>EN</span><span>AZ</span></button></div></header>
 <nav><i id=bar></i><button aria-pressed="true">ALL PROJECTS</button><button>DATA ENGINEERING</button><button>ANALYTICS &amp; BI</button></nav>
 <section id=stage aria-label="Projects"></section>
 <section id=caption><button id=prev>←</button><div id=info aria-live=polite><div><h2>Azerbaijan Aviation Pipeline</h2><div id=tech>Python / Apache Airflow / Oracle Cloud</div></div></div><button id=next>→</button></section>
 <footer><span id=city>BAKU, AZ</span><span id=hint>← DRAG TO EXPLORE →</span><span id=count>01 / 14</span></footer><div id=cursor></div>
+<dialog id="actions" aria-labelledby="panelTitle">
+<button id="exitAction" aria-label="Close">×</button><h2 id="panelTitle"></h2>
+<div id="cvList"><section><h3>Data Engineer</h3><div class="row"><a class="primary" href="Nihat_Rzaguluzada_CV_DE.pdf" target="_blank" rel="noopener">Open PDF</a><a href="Nihat_Rzaguluzada_CV_DE.pdf" download="Nihat_Rzaguluzada_CV_DE.pdf">Download</a></div></section>
+<section><h3>Data Analyst</h3><div class="row"><a class="primary" href="Nihat_Rzaguluzada_CV_DA.pdf" target="_blank" rel="noopener">Open PDF</a><a href="Nihat_Rzaguluzada_CV_DA.pdf" download="Nihat_Rzaguluzada_CV_DA.pdf">Download</a></div></section>
+</div>
+<div id="mailList"><span id="mailAddress">nihatrzaguluzada@gmail.com</span>
+<div class="row"><a class="primary" id="sendMail" href="mailto:nihatrzaguluzada@gmail.com">Email me</a><button id="copyMail">Copy email</button></div>
+<div role="status" id="feedback"></div></div>
+</dialog>
 <dialog id=sheet><button id=closeBtn></button><article id=copy></article><div id=poster></div></dialog>
 <dialog id="about" aria-labelledby="who"><button id="dismiss"></button>
 <svg viewBox="0 0 280 356" role="img" aria-label="NR VHS">
@@ -158,7 +181,7 @@ const idle=fn=>'requestIdleCallback' in window?requestIdleCallback(fn):setTimeou
 let prepGeneration=0
 function prepareNearby(){
  const generation=++prepGeneration
- if(navigator.connection?.saveData||document.hidden||sheet.open||aboutBox.open)return
+ if(navigator.connection?.saveData||document.hidden||sheet.open||panel.open||aboutBox.open)return
  const plan=[[1,false],[-1,false]]
  function step(){
   if(generation!==prepGeneration||!plan.length||s!==T)return
@@ -262,7 +285,7 @@ function frame(now){
  const dt=Math.min(.05,(now-last)/1000)
  last=now
  const ease=k=>reduce?1:1-Math.exp(-dt*k)
- if(aboutBox.open||sheet.open)return
+ if(aboutBox.open||sheet.open||panel.open)return
  s+=(T-s)*ease(drag?18:5.2);if(Math.abs(T-s)<.0001)s=T
  const n=list.length,center=Math.round(s)
  const range=Math.max(1,Math.ceil((W*.5/(1+d/4100)-(d-.038*H)*.5)/pitch))
@@ -332,12 +355,12 @@ lang.onclick=()=>{
  })
 }
 prev.onclick=()=>T=Math.round(T)-1;next.onclick=()=>T=Math.round(T)+1
-onkeydown=e=>{if(sheet.open||aboutBox.open)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();if(e.key==='Enter'&&e.target===document.body)openSheet()}
-addEventListener('wheel',e=>{if(sheet.open||aboutBox.open||e.ctrlKey)return;e.preventDefault();T+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?16:1)/pitch*.5;clearTimeout(timer);timer=setTimeout(()=>{T=Math.round(T);wake()},160)},{passive:false})
+onkeydown=e=>{if(sheet.open||panel.open||aboutBox.open)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();if(e.key==='Enter'&&e.target===document.body)openSheet()}
+addEventListener('wheel',e=>{if(sheet.open||panel.open||aboutBox.open||e.ctrlKey)return;e.preventDefault();T+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?16:1)/pitch*.5;clearTimeout(timer);timer=setTimeout(()=>{T=Math.round(T);wake()},160)},{passive:false})
 stage.onclick=e=>{if(skip||e.target.closest('.t'))return;let x=e.clientX-innerWidth/2;if(Math.abs(x)<d*.54)openSheet();else T=Math.round(s)+Math.sign(x)*Math.max(1,Math.ceil((Math.abs(x)-d*.54)/(pitch*1.09)))}
 stage.addEventListener('pointerenter',()=>{if(!drag)scheduleNearby()})
 stage.onpointerdown=e=>{skip=false;drag=[e.clientX,T];clearTimeout(timer)}
-onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',finePointer.matches&&e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
+onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',finePointer.matches&&e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!panel.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
 onpointerup=onpointercancel=()=>{if(drag){T=Math.round(T);drag=null;setTimeout(()=>skip=false,100)}}
 onresize=size
 new ResizeObserver(([entry])=>{
@@ -389,6 +412,44 @@ closeBtn.onclick=async()=>{if(busy)return;busy=true
  wake()
  if(document.activeElement!==origin)origin.focus({preventScroll:true})}
 sheet.addEventListener('close',wake)
+const panel=$('actions')
+function showActions(cv){
+ document.body.classList.remove('fine')
+ $('feedback').textContent=''
+ $('panelTitle').textContent=cv?tr('Choose a CV','CV seç'):tr('Contact','Əlaqə')
+ $('exitAction').ariaLabel=tr('Close','Bağla')
+ $('mailList').hidden=cv
+ $('cvList').hidden=!cv
+ for(const row of $('cvList').children){
+  for(const a of row.querySelectorAll('a')){
+   a.textContent=a.hasAttribute('download')?tr('Download','Yüklə'):tr('Open PDF','PDF-i aç')
+   a.ariaLabel=a.textContent+' · '+row.firstChild.textContent
+  }
+ }
+ $('sendMail').textContent=tr('Email me','Email yaz')
+ $('copyMail').textContent=tr('Copy email','Emaili kopyala')
+ panel.showModal()
+}
+$('cv').onclick=()=>showActions(true)
+$('contact').onclick=()=>showActions(false)
+$('exitAction').onclick=()=>panel.close()
+panel.onclose=wake
+panel.onclick=e=>{
+ if(e.target!==panel)return
+ const r=panel.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()
+}
+$('copyMail').onclick=async()=>{
+ const address=$('mailAddress')
+ try{
+  await navigator.clipboard.writeText(address.textContent)
+  $('feedback').textContent=tr('Email copied','Email kopyalandı')
+ }catch{
+  const selection=getSelection()
+  selection.selectAllChildren(address)
+  $('feedback').textContent=tr('Copy the selected address manually.','Seçilmiş ünvanı əl ilə kopyala.')
+ }
+}
 const aboutBox=$("about")
 aboutBox.addEventListener('close',wake)
 bio.onclick=()=>{
