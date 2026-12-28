@@ -32,7 +32,7 @@ dialog{background:#f8efdf;color:inherit;max-width:none;max-height:none;width:100
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #stage:before{content:'';position:absolute;inset:-7% 0}
 .t{width:0;height:0}.t b{box-shadow:-8px 14px 22px #20100477,inset 5px 0 5px #38200599}
-@media(pointer:coarse){.t[tabindex="0"] b:before{content:'↗';position:absolute;bottom:5%;right:4%;padding:11px;border-radius:50%;background:blue;color:white}}
+@media(pointer:coarse){.t[tabindex="0"] b:before{content:'';position:absolute;bottom:5%;right:4%;width:36px;height:36px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2H3M14 2v11' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/15px no-repeat}}
 
 header div{align-items:center;margin-top:0;gap:2vw}#lang{display:flex;position:relative;border:1px solid #362c2390;background:#fff6e688;border-radius:40px;padding:3px;box-shadow:0 2px 3px #452c151c;font:bold 13px monospace}
 #lang span{position:relative;padding:8px 12px;transition:color .2s}
@@ -74,8 +74,34 @@ small,footer,nav,#tech,code{font-size:max(12px,min(1vw,1.85vh))}
  #info h2{font-size:21px}
 }
 @media(max-height:540px){nav button{padding:4px 9px}}
+
+#value{font:normal clamp(14px,1.1vw,19px)/1.2 Georgia,serif;margin:5px 0 0}
+header div{gap:clamp(10px,1.6vw,34px)}
+.action{padding:9px 16px;border:1px solid;border-radius:30px;line-height:1.15}
+#contact,.case{background:var(--blue);color:white;border-color:var(--blue)}
+#contact:hover,.case:hover{background:#12100e;border-color:#12100e}
+.case{margin-right:8px;margin-bottom:6px}
+@media(min-width:768px){nav{top:min(14%,calc(49% - var(--h)/2 - 5vh))}header{flex-wrap:nowrap}header section{max-width:41vw}header div{gap:1.1vw}}
+@media(max-width:980px){.action{padding:8px 10px}#lang span{padding:6px 8px}}
+@media(max-width:767px){
+ header{display:grid;gap:8px;top:12px}
+ header div{display:contents}
+ header section{grid-column:1/-1}
+ #lang{position:absolute;top:0;right:0}
+ header{grid-template-columns:repeat(5,auto);justify-content:space-between}
+ #value{font-size:14px;margin-top:7px}
+ nav{top:calc(49% - var(--h)/2 - 53px)}
+}
+@media(max-height:730px) and (max-width:767px){body{--h:min(60vw,35svh)}nav{top:calc(49% - var(--h)/2 - 48px)}}
+@media(max-height:580px){
+ body{--h:38svh}header{display:flex;flex-wrap:nowrap;top:1%;gap:6px;left:2%;right:2%}
+ header div{display:flex;gap:1vw;width:auto}#lang{position:relative}
+ header h1{font-size:17px}header small{display:none}#value{font-size:12px;margin-top:2px;max-width:36vw}
+ header div>a:not(.action){display:none}
+ nav{top:21%}nav button{padding:5px 8px}
+}
 </style>
-<header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub ↗</a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn ↗</a><button id=lang><span>EN</span><span>AZ</span></button></div></header>
+<header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small><p id="value">I build pipelines for flight, city and market data.</p></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><button class="action" disabled>CV</button><button id="contact" class="action" disabled>Contact</button><button id=lang><span>EN</span><span>AZ</span></button></div></header>
 <nav><i id=bar></i><button aria-pressed="true">ALL PROJECTS</button><button>DATA ENGINEERING</button><button>ANALYTICS &amp; BI</button></nav>
 <section id=stage aria-label="Projects"></section>
 <section id=caption><button id=prev>←</button><div id=info aria-live=polite><div><h2>Azerbaijan Aviation Pipeline</h2><div id=tech>Python / Apache Airflow / Oracle Cloud</div></div></div><button id=next>→</button></section>
@@ -178,7 +204,16 @@ function size(){
  wake()
 }
 function title(i){return i?projects[i][0]:tr('Azerbaijan Aviation Pipeline','Azərbaycan Aviasiya Məlumat Axını')}
-function labels(){
+function labels(initial=false){
+ if(initial&&!az){
+  lang.ariaLabel='Switch to Azerbaijani'
+  lang.setAttribute('aria-pressed','false')
+  prev.ariaLabel='Previous project';next.ariaLabel='Next project'
+  tabs.forEach((b,j)=>b.onclick=()=>build(j))
+  return
+ }
+ $('contact').textContent=tr('Contact','Əlaqə')
+ $('value').textContent=tr('I build pipelines for flight, city and market data.','Uçuş, şəhər və bazar məlumatlarını təhlilə hazırlayıram.')
  bio.textContent=tr("About me","Haqqımda");lang.ariaLabel=tr("Switch to Azerbaijani","İngilis dilinə keç");lang.setAttribute("aria-pressed",az)
 
  document.documentElement.lang=az?'az':'en';brand.textContent=tr('Nihat Rzaguluzada','Nihat Rzaquluzadə');roleName.textContent=tr('DATA ENGINEER','MƏLUMAT MÜHƏNDİSİ');city.textContent=tr('BAKU, AZ','BAKI, AZ');hint.textContent=tr('← DRAG TO EXPLORE →','← SÜRÜŞDÜRƏRƏK BAX →')
@@ -316,6 +351,7 @@ function paper(back){
  return sheet.animate(back?[b,a]:[a,b],{duration:reduce?1:back?850:1050,easing:'cubic-bezier(.76,0,.18,1)'})
 }
 let opening=0
+const cases={0:'aviation',1:'nyc-ride-hailing',10:'nyc-311',12:'real-time-crypto'}
 function openSheet(){
  if(sheet.open||busy||active<0)return
  clearTimeout(timer);T=Math.round(s);let i=list[active],p=projects[i];origin=boxes[mod(T,boxes.length)].el;rect={width:d*1.12,height:H*1.11,left:W/2-d*.56,top:Y-H*.58};document.body.classList.remove('fine')
@@ -329,6 +365,7 @@ function openSheet(){
  if(!sheet.open||token!==opening||busy)return
  poster.replaceChildren();art(poster,i)
  let items=['<code>'+pad(i+1)+' / '+tabs[p[1]==='DE'?1:2].textContent+'</code>','<h2>'+title(i)+'</h2>','<code>'+p[3]+'</code>','<p>'+tr(p[4],p[5])+'</p>','<p>'+p[6]+'</p>','<a target="_blank" href="https://github.com/nihatrza/'+p[2]+'">'+tr('View on GitHub','GitHub-da bax')+' ↗</a>']
+ if(cases[i])items[5]='<a class="case" href="projects/'+cases[i]+'/">'+tr('Explore project','Layihəyə bax')+'</a>'+items[5]
  $('copy').innerHTML=items.map(v=>'<div><span>'+v+'</span></div>').join('')
  
  if(reduce)return
@@ -367,5 +404,7 @@ bio.onclick=()=>{
 $('dismiss').onclick=()=>aboutBox.close()
 aboutBox.onclick=e=>{if(e.target===aboutBox){let b=aboutBox.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)aboutBox.close()}}
 try{az=localStorage.getItem('vhsLang')==='az'}catch{}
-size();labels();build(0)
+size();labels(true);build(0)
+const tape=Number(new URLSearchParams(location.search).get('tape'))
+if(Number.isInteger(tape)&&ids.includes(tape))s=T=tape
 </script></html>
