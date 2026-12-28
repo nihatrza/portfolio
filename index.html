@@ -1,20 +1,37 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Nihat Rzaguluzada — Data Engineer</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Nihat Rzaguluzada’s data engineering portfolio in Baku. Explore batch and streaming pipelines, aviation data, NYC 311 and analytics projects with source code."><title>Nihat Rzaguluzada — Data Engineer</title>
+<link rel="preload" as="image" type="image/avif" href="media/c0.v1.avif" fetchpriority="high">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f9ecda;color:#12100e;font:700 1.15vw Arial,sans-serif;overflow:hidden;user-select:none;--blue:#141fff;--h:min(56svh,32vw);--w:calc(.23 * var(--h));--d:calc(.735 * var(--h))}
-body:after,dialog:after{content:'';position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23a)' d='M0 0H220V220H0Z'/%3E%3C/svg%3E");opacity:.24;mix-blend-mode:multiply;z-index:150}
-button,a{background:none;color:inherit;font:inherit;border:none;padding:0;text-decoration:none;cursor:pointer}a:hover{color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid blue;outline-offset:3px}
-header,footer{position:absolute;left:2.4%;right:2.4%;display:flex;align-items:center;justify-content:space-between}header{top:1%}h1,h2{font-size:min(2.78vw,5vh);letter-spacing:-.034em;margin:0;font-weight:800;-webkit-text-stroke:.012em}small,footer,nav,#tech,code{font:bold min(1vw,1.85vh) monospace;letter-spacing:.08em}small{letter-spacing:.42em;display:block;margin-top:4px}header div{display:flex;gap:2.5vw;align-self:flex-start;margin-top:1.5vh}nav{position:absolute;top:11%;left:50%;transform:translate(-50%,-50%);display:flex;white-space:nowrap}nav button{padding:.55em 1.25em;z-index:1}nav button[aria-pressed=true]{color:white}#bar{position:absolute;background:var(--blue);height:100%;transition:transform .45s,width .45s}
+@font-face{font-family:Shelf;src:url(media/sans.v1.woff2) format("woff2");font-weight:700 900;font-display:swap}
+.t img,#poster img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.t b:before{z-index:1}
+#poster{position:relative;overflow:hidden}
+#poster .spot{position:absolute;inset:-65%;border-radius:50%;overflow:hidden}
+.spot div{position:absolute;inset:0}
+#cursor{transition:transform .32s,opacity .3s}
+#bar{transform-origin:left center}
+
+*{box-sizing:border-box}body{margin:0;background:#f9ecda;color:#12100e;font:700 1.15vw Shelf,Arial,sans-serif;overflow:hidden;user-select:none;--blue:#141fff;--h:min(56svh,32vw);--w:calc(.23 * var(--h));--d:calc(.735 * var(--h))}
+body:after,dialog:after{content:'';position:fixed;inset:0;pointer-events:none;background:url("media/paper.v1.webp");z-index:150}
+button,a{background:none;color:inherit;font:inherit;border:none;padding:0;text-decoration:none;cursor:pointer}@media (hover: hover){a:hover{color:var(--blue)}}button:focus-visible,a:focus-visible{outline:3px solid blue;outline-offset:3px}
+header,footer{position:absolute;left:2.4%;right:2.4%;display:flex;align-items:center;justify-content:space-between}header{top:1%}h1,h2{font-size:min(2.78vw,5vh);letter-spacing:-.034em;margin:0;font-weight:800;-webkit-text-stroke:.012em}small,footer,nav,#tech,code{font:bold min(1vw,1.85vh) monospace;letter-spacing:.08em}small{letter-spacing:.42em;display:block;margin-top:4px}header div{display:flex;gap:2.5vw;align-self:flex-start;margin-top:1.5vh}nav{position:absolute;top:11%;left:50%;transform:translate(-50%,-50%);display:flex;white-space:nowrap}nav button{padding:.55em 1.25em;z-index:1}nav button[aria-pressed=true]{color:white}#bar{position:absolute;background:var(--blue);height:100%;transition:transform .45s}
 #stage{position:absolute;width:100%;top:49%;height:var(--h);transform:translateY(-50%);perspective:2200px;touch-action:pan-y}
-.t{position:absolute;top:50%;left:50%;transform-style:preserve-3d}
+.t{will-change:transform;position:absolute;top:50%;left:50%;transform-style:preserve-3d}
 .t i,.t b{position:absolute;height:var(--h);top:calc(var(--h)/-2);backface-visibility:hidden;border-radius:2%;overflow:hidden;background-color:#68432d;box-shadow:0 9px 15px -5px #321903ab,inset 0 0 4px black}
 .t i{width:var(--w);left:calc(var(--w)/-2);transform:translateZ(calc(var(--d)/2));background-size:100% 100%}
 .t b{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--w)/2));box-shadow:-9px 15px 26px #24160599,inset 6px 0 7px #29170599,inset 0 0 4px #170e03}
 .t i:after,.t b:after{content:'';position:absolute;inset:0;background:#000;opacity:var(--shade)}
-.t em{position:absolute;bottom:3%;left:23%;width:55%;font:italic calc(var(--w)*.18) Georgia;background:#efd7ad;color:#20130c;transform:rotate(-4deg);border-radius:10%}
-.t strong{position:absolute;left:0;right:0;top:8%;background:#f4d9a6;color:#16130f;font:900 calc(var(--w)*.17) Arial;padding:10% 0;text-transform:uppercase}
-#caption{position:absolute;top:89%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;width:100%;gap:4vw;text-align:center}#info{overflow:hidden;min-width:36vw}#tech{margin-top:.4em}#caption>button{width:max(44px,3vw);aspect-ratio:1;border:1.6px solid;border-radius:50%;font-size:max(20px,1.7vw)}#caption>button:hover,dialog a:hover{background:var(--blue);color:white}footer{bottom:2%}
-#cursor{pointer-events:none;position:fixed;left:-25px;top:-25px;width:50px;height:50px;border:1.5px solid;border-radius:50%;display:grid;place-items:center;font:900 9px Arial;z-index:220;transition:scale .32s,background .3s;translate:var(--pos);visibility:hidden}
-#cursor.open{background:var(--blue);color:white;border:none;scale:1.75}#cursor.slim{scale:.65}
+/* Printed titles are part of each spine. Align the new catalogue label over the old sticker. */
+.t em{position:absolute;top:90.6%;left:17%;width:66%;height:6.7%;display:grid;place-items:center;font:italic calc(var(--w)*.198)/1 Georgia,serif;background:#f3dfbc url(media/paper.v1.webp);color:#211605;transform:rotate(-2deg);border-radius:8% / 18%;box-shadow:0 1px 2px #27170040,inset 0 0 3px #6d421e4d}
+.t i[data-tape="2"] em{left:22%;width:68%}
+.t i[data-tape="12"] em{left:23%;width:63%}
+/* On cover-derived spines move the printed VHS mark above the sticker. */
+.t i.coverSpine{background:var(--stock) url(media/paper.v1.webp);box-shadow:0 9px 15px -5px #321903ab,inset 0 0 0 2px #b38656,inset 0 -3px 5px #201004}
+.t i.coverSpine img{height:93%;clip-path:inset(0 0 2.8% 0)}
+.t i.resized img{height:91.5%;clip-path:inset(0 0 1.2% 0)}
+.t i.coverSpine em{top:91%;height:6.4%;width:56%;left:22%}
+#caption{position:absolute;top:89%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;width:100%;gap:4vw;text-align:center}#info{overflow:hidden;min-width:36vw}#tech{margin-top:.4em}#caption>button{width:max(44px,3vw);aspect-ratio:1;border:1.6px solid;border-radius:50%;font-size:max(20px,1.7vw)}@media (hover: hover){#caption>button:hover,dialog a:hover{background:var(--blue);color:white}}footer{bottom:2%}
+#cursor{pointer-events:none;position:fixed;left:-25px;top:-25px;width:50px;height:50px;border:1.5px solid;border-radius:50%;display:grid;place-items:center;font:900 9px Arial;z-index:220;transition:transform .32s;translate:var(--pos);visibility:hidden}
+#cursor.open{background:var(--blue);color:white;border:none;transform:scale(1.75)}#cursor.slim{transform:scale(.65)}
 body.fine,body.fine :is(button,a){cursor:none}body.fine #cursor{visibility:visible}
 dialog{background:#f8efdf;color:inherit;max-width:none;max-height:none;width:100%;height:100%;border:0;padding:9vh 7vw;overflow:auto}dialog::backdrop{background:transparent}dialog[open]{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}dialog button{position:absolute;top:22px;left:24px;font: bold 15px monospace;padding:10px;border:1px solid}dialog h2{font-size:5vw;line-height:1;margin:.36em 0}dialog p{font:normal clamp(17px,1.4vw,24px)/1.5 Georgia}dialog a{display:inline-block;padding:14px;border:1px solid;font-size:16px}dialog code{color:#172db4}#poster{width:min(100%,54vh);margin:auto;aspect-ratio:.74;box-shadow:0 18px 34px #391e0755}article div{overflow:hidden}article span{display:block}
 @media(max-width:767px){body{--h:min(60vw,40svh);font-size:11px}header{top:3%;flex-wrap:wrap;gap:12px}header,footer{left:4%;right:4%}header div{margin:0;gap:12px}h1{font-size:19px}small{font-size:8px}nav{top:calc(49% - var(--h)/2 - 64px);font-size:clamp(8px,2.35vw,13px);letter-spacing:0}nav button{padding:12px .65em}#caption{top:calc(49% + var(--h)/2 + 10svh);gap:0;justify-content:space-around}#info{width:65%}h2{font-size:23px}#tech,footer{font-size:10px;letter-spacing:0}dialog[open]{display:flex;flex-direction:column;padding:85px 20px 42px;align-items:stretch}#poster{order:-1;width:min(74%,32vh);flex:none}dialog h2{font-size:40px}dialog code{font-size:12px}}
@@ -22,14 +39,14 @@ dialog{background:#f8efdf;color:inherit;max-width:none;max-height:none;width:100
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #stage:before{content:'';position:absolute;inset:-7% 0}
 .t{width:0;height:0}.t b{box-shadow:-8px 14px 22px #20100477,inset 5px 0 5px #38200599}
-@media(pointer:coarse){.t[tabindex="0"] b:before{content:'↗';position:absolute;bottom:5%;right:4%;padding:11px;border-radius:50%;background:blue;color:white}}
+@media(pointer:coarse){.t[tabindex="0"] b:before{content:'';position:absolute;bottom:5%;right:4%;width:36px;height:36px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2H3M14 2v11' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/15px no-repeat}}
 
 header div{align-items:center;margin-top:0;gap:2vw}#lang{display:flex;position:relative;border:1px solid #362c2390;background:#fff6e688;border-radius:40px;padding:3px;box-shadow:0 2px 3px #452c151c;font:bold 13px monospace}
 #lang span{position:relative;padding:8px 12px;transition:color .2s}
 #lang:before{content:'';position:absolute;inset:3px 50% 3px 3px;border-radius:24px;background:var(--blue);transition:transform .32s}
-:lang(az) #lang:before{transform:translateX(100%)}
-html[lang=en] #lang span:first-child,html[lang=az] #lang span:last-child{color:white}
-#bio:hover{color:var(--blue)}
+#lang[aria-pressed=true]:before{transform:translateX(100%)}
+#lang[aria-pressed=false] span:first-child,#lang[aria-pressed=true] span:last-child{color:white}
+@media (hover: hover){#bio:hover{color:var(--blue)}}
 #about{background:#fcf0df;max-width:960px;width:92vw;max-height:94svh;height:auto;margin:auto;display:none;padding:68px 5vw 46px}
 #about[open]{display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center}
 #about::backdrop{background:#211b1699}
@@ -41,12 +58,94 @@ html[lang=en] #lang span:first-child,html[lang=az] #lang span:last-child{color:w
 @media(max-width:850px){header{flex-wrap:wrap;font-size:12px}header div{gap:14px}#lang span{padding:6px 9px}#about[open]{display:block;padding:64px 22px 30px}#about svg{width:104px;display:block;margin:0 auto 24px}#about p{font-size:16px}}
 @media(max-width:600px){header div{width:100%;justify-content:space-between;gap:3px}header{gap:7px;top:12px}nav{top:max(129px,calc(49% - var(--h)/2 - 64px))}}
 @media(max-height:540px){header{flex-wrap:nowrap;top:1%}header div{width:auto;gap:9px}nav{top:18%}}
+#stage{contain:layout style}
+#info{contain:layout style}
+#sheet{contain:strict}
+#sheet::backdrop{background:transparent}
+/* Maintain legible labels without enlarging the tape geometry. */
+body{font-size:max(12px,1.15vw)}
+small,footer,nav,#tech,code{font-size:max(12px,min(1vw,1.85vh))}
+@media(max-width:767px){
+ small{font-size:12px;letter-spacing:.16em}
+ nav{font-size:12px;letter-spacing:0;width:max-content;max-width:98vw;white-space:normal}
+ nav button{padding:9px 7px;line-height:1.15}
+ #tech,footer{font-size:12px}#info{width:min(74%,calc(100% - 96px))}
+ header{gap:8px}
+ footer{gap:5px}
+ #hint{text-align:center}
+}
+@media(max-width:390px){
+ nav button{padding:8px 5px}
+ #info h2{font-size:21px}
+}
+@media(max-height:540px){nav button{padding:4px 9px}}
+
+#value{font:normal clamp(14px,1.1vw,19px)/1.2 Georgia,serif;margin:5px 0 0}
+header div{gap:clamp(10px,1.6vw,34px)}
+.action{padding:9px 16px;border:1px solid;border-radius:30px;line-height:1.15}
+#contact,.case{background:var(--blue);color:white;border-color:var(--blue)}
+@media (hover: hover){#contact:hover,.case:hover{background:#12100e;border-color:#12100e}}
+.case{margin-right:8px;margin-bottom:6px}
+@media(min-width:768px){nav{top:min(15.8%,calc(49% - var(--h)/2 - 5vh))}header{flex-wrap:nowrap}header section{max-width:41vw}header div{gap:1.1vw}}
+@media(min-width:1024px) and (min-height:600px){
+ body{--h:min(50svh,32vw)}
+ #stage{top:51.5%}
+ nav{top:16%}
+ #value{max-width:42vw}
+}
+@media(max-width:980px){.action{padding:8px 10px}#lang span{padding:6px 8px}}
+@media(max-width:767px){
+ header{display:grid;gap:8px;top:12px}
+ header div{display:contents}
+ header section{grid-column:1/-1}
+ #lang{position:absolute;top:0;right:0}
+ header{grid-template-columns:repeat(5,auto);justify-content:space-between}
+ #value{font-size:14px;margin-top:7px}
+ nav{top:calc(49% - var(--h)/2 - 53px)}
+}
+@media(max-height:730px) and (max-width:767px){body{--h:min(60vw,35svh)}nav{top:calc(49% - var(--h)/2 - 48px)}}
+@media(max-height:580px){
+ body{--h:38svh}header{display:flex;flex-wrap:nowrap;top:1%;gap:6px;left:2%;right:2%}
+ header div{display:flex;gap:1vw;width:auto}#lang{position:relative}
+ header h1{font-size:17px}header small{display:none}#value{font-size:12px;margin-top:2px;max-width:36vw}
+ header div>a:not(.action){display:none}
+ nav{top:21%}nav button{padding:5px 8px}
+}
+#actions{inset:0;margin:auto;width:min(94vw,480px);height:fit-content;max-height:92svh;padding:26px;display:none;border:1px solid;border-radius:12px;box-shadow:0 15px 42px #25160344}
+#actions[open]{display:block}
+#actions::backdrop{background:#211b1699}
+#actions h2{font-size:30px;margin:0 0 18px}
+#actions button{position:static;background:none}
+#actions #exitAction{position:absolute;left:auto;right:18px;top:18px;border-radius:50%;font-size:21px;width:42px;height:42px;padding:0}
+#actions .row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 0;border-top:1px solid #211b1640}
+#actions a,#actions #copyMail{font:700 15px Shelf,Arial,sans-serif;padding:12px;border-radius:6px;text-align:center}
+#actions .primary{background:var(--blue);color:white;border:1px solid var(--blue)}
+@media (hover: hover){#actions #copyMail:hover,#actions #exitAction:hover{background:var(--blue);color:white;border:1px solid var(--blue)}}
+@media (hover: hover){#actions .primary:hover{background:#17110c}}
+#actions h3{margin:0 0 8px;font-size:18px}
+#mailAddress{user-select:all;overflow-wrap:anywhere;font:16px monospace;display:block;margin-bottom:16px}
+#feedback{font:700 14px Shelf,Arial,sans-serif;min-height:20px}
+@media(max-width:440px){#actions{padding:20px}#actions a,#actions #copyMail{font-size:14px;padding:12px 8px}}
+@media(max-width:767px){
+ nav{width:calc(100% - 8vw);max-width:none;align-items:stretch}
+ nav button{flex:1 1 auto;padding-inline:3px;min-width:0}
+ #tech{text-wrap:balance;line-height:1.4}
+}
 </style>
-<header><section><h1 id=brand></h1><small id=roleName></small></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub ↗</a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn ↗</a><button id=lang><span>EN</span><span>AZ</span></button></div></header>
-<nav><i id=bar></i><button></button><button></button><button></button></nav>
+<header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small><p id="value">I build batch and real-time data pipelines.</p></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><button class="action" id="cv" aria-haspopup="dialog">CV</button><button id="contact" class="action" aria-haspopup="dialog">Contact</button><button id=lang><span>EN</span><span>AZ</span></button></div></header>
+<nav><i id=bar></i><button aria-pressed="true">ALL PROJECTS</button><button>DATA ENGINEERING</button><button>ANALYTICS &amp; BI</button></nav>
 <section id=stage aria-label="Projects"></section>
-<section id=caption><button id=prev>←</button><div id=info aria-live=polite></div><button id=next>→</button></section>
-<footer><span id=city></span><span id=hint></span><span id=count></span></footer><div id=cursor></div>
+<section id=caption><button id=prev>←</button><div id=info aria-live=polite><div><h2>Azerbaijan Aviation Pipeline</h2><div id=tech>Python / Apache&nbsp;Airflow / Oracle&nbsp;Cloud</div></div></div><button id=next>→</button></section>
+<footer><span id=city>BAKU, AZ</span><span id=hint>← DRAG TO EXPLORE →</span><span id=count>01 / 14</span></footer><div id=cursor></div>
+<dialog id="actions" aria-labelledby="panelTitle">
+<button id="exitAction" aria-label="Close">×</button><h2 id="panelTitle"></h2>
+<div id="cvList"><section><h3>Data Engineer</h3><div class="row"><a class="primary" href="Nihat_Rzaguluzada_CV_DE.pdf" target="_blank" rel="noopener">Open PDF</a><a href="Nihat_Rzaguluzada_CV_DE.pdf" download="Nihat_Rzaguluzada_CV_DE.pdf">Download</a></div></section>
+<section><h3>Data Analyst</h3><div class="row"><a class="primary" href="Nihat_Rzaguluzada_CV_DA.pdf" target="_blank" rel="noopener">Open PDF</a><a href="Nihat_Rzaguluzada_CV_DA.pdf" download="Nihat_Rzaguluzada_CV_DA.pdf">Download</a></div></section>
+</div>
+<div id="mailList"><span id="mailAddress">nihatrzaguluzada@gmail.com</span>
+<div class="row"><a class="primary" id="sendMail" href="mailto:nihatrzaguluzada@gmail.com">Email me</a><button id="copyMail">Copy email</button></div>
+<div role="status" id="feedback"></div></div>
+</dialog>
 <dialog id=sheet><button id=closeBtn></button><article id=copy></article><div id=poster></div></dialog>
 <dialog id="about" aria-labelledby="who"><button id="dismiss"></button>
 <svg viewBox="0 0 280 356" role="img" aria-label="NR VHS">
@@ -56,84 +155,334 @@ html[lang=en] #lang span:first-child,html[lang=az] #lang span:last-child{color:w
 <g font-family="monospace" font-weight="bold" font-size="17" fill="#f1d9a9"><text x="20" y="40">BAKU • AZ</text><text x="218" y="40">VHS</text><text x="20" y="335">DATA ENGINEER</text><text x="228" y="335">01</text></g>
 <g fill="#152e38"><circle cx="33" cy="246" r="7"/><circle cx="140" cy="246" r="7"/><circle cx="247" cy="246" r="7"/><path d="M33 244H247V248H33Z"/></g></svg>
 <section><code id="aboutLabel"></code><h2 id="who"></h2><p id="intro"></p><p id="work"></p><a href="https://github.com/nihatrza" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target="_blank">LinkedIn ↗</a></section></dialog>
+<section id="catalog" hidden lang="en"><article><h2>Azerbaijan Aviation</h2><p>Python / Apache Airflow / Oracle Cloud</p><p lang="en">Flight data from five Azerbaijani airports is collected on a schedule. Airflow runs on Oracle Cloud and BigQuery stores the analytical model.</p><p lang="az">Beş Azərbaycan hava limanının uçuş məlumatlarını cədvəl üzrə toplayıram. Airflow Oracle Cloud-da işləyir, analitik model isə BigQuery-də saxlanılır.</p><p>AeroDataBox → Airflow → BigQuery → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline">GitHub ↗</a></article><article><h2>NYC Ride-Hailing</h2><p>Polars / DuckDB / Power BI</p><p lang="en">Polars processes 243.5M+ trips from 2025. A DuckDB star schema connects trip records to reporting dimensions.</p><p lang="az">Polars ilə 2025-ci ilin 243,5 milyondan çox səfər qeydini emal edib DuckDB-də ulduz sxemi qurdum.</p><p>TLC Parquet → Polars → DuckDB → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/nyc-ride-hailing-analytics-2025">GitHub ↗</a></article><article><h2>Customer Churn</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore how bank customer churn varies across segments and account activity.</p><p lang="az">Bank müştərilərinin ayrılma göstəricisini seqmentlər və hesab aktivliyi üzrə müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/bank-customer-churn-analytics">GitHub ↗</a></article><article><h2>Turbo.az</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare asking prices across more than 3,934 vehicle listings in Azerbaijan.</p><p lang="az">Azərbaycan avtomobil bazarında 3 934-dən çox elanın qiymətlərini müqayisə etdim.</p><p>Turbo.az → Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/turboaz-car-market-analysis">GitHub ↗</a></article><article><h2>HR Analytics</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore patterns of employee turnover and compare retention risks across workforce groups.</p><p lang="az">İşçi axınını araşdırdım və müxtəlif işçi qruplarında ayrılma riskini müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/hr-analytics-attrition-risk">GitHub ↗</a></article><article><h2>Supply Chain</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare stock levels with demand to identify inventory imbalances.</p><p lang="az">Anbar qalığını tələbatla müqayisə edərək ehtiyat çatışmazlığı və artıqlığını araşdırdım.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/supply-chain-inventory-optimization">GitHub ↗</a></article><article><h2>E-Commerce</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Connect sales trends with customer purchasing behavior in SmartRetail.</p><p lang="az">SmartRetail satış dinamikasını müştərilərin alış vərdişləri ilə birlikdə təhlil etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/ecommerce-sales-customer-analytics">GitHub ↗</a></article><article><h2>Cinema Finance</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Compare cinema budgets and box office revenue across 1923–2023.</p><p lang="az">1923–2023-cü illərdə filmlərin büdcələrini və kassa gəlirlərini müqayisə etdim.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/movies-financial-analytics">GitHub ↗</a></article><article><h2>Global Movie Pipeline</h2><p>Airflow / BigQuery / Power BI</p><p lang="en">Scheduled incremental loads bring TMDB data into a cloud warehouse for film performance reporting.</p><p lang="az">TMDB məlumatlarının mərhələli yüklənməsini avtomatlaşdırıb film göstəriciləri üçün bulud anbarı qurdum.</p><p>TMDB → Airflow → BigQuery → Power BI</p><a data-group="DE" href="https://github.com/nihatrza/global-movie-analytics-pipeline">GitHub ↗</a></article><article><h2>YouTube Trends</h2><p>Python / Airflow / PostgreSQL</p><p lang="en">Track trending videos over time across more than 100 countries.</p><p lang="az">100-dən çox ölkədə populyar videoların zamanla necə dəyişdiyini araşdırdım.</p><p>YouTube → Airflow → PostgreSQL</p><a data-group="DE" href="https://github.com/nihatrza/youtube-global-analytics">GitHub ↗</a></article><article><h2>NYC 311</h2><p>AWS S3 / DuckDB / Superset</p><p lang="en">Across 45.9M+ service requests, the median resolution was about 23 hours. Invalid closure timestamps were excluded from duration calculations.</p><p lang="az">45,9 milyondan çox müraciət üzrə etibarlı qeydlərdə median həll müddəti təxminən 23 saat idi. Yanlış bağlanma tarixlərini müddət hesabından çıxardım.</p><p>NYC Open Data → S3 → Polars → DuckDB → Superset</p><a data-group="DE" href="https://github.com/nihatrza/nyc-311-data-engineering">GitHub ↗</a></article><article><h2>Fraud Detection</h2><p>Kafka / LightGBM / PostgreSQL</p><p lang="en">Simulated card transactions stream through Kafka for fraud scoring. A dashboard displays the model results.</p><p lang="az">Simulyasiya edilmiş kart əməliyyatlarını Kafka üzərindən ötürüb LightGBM ilə riskini qiymətləndirdim.</p><p>Kafka → LightGBM → PostgreSQL → Streamlit</p><a data-group="DE" href="https://github.com/nihatrza/kafka-fraud-detection">GitHub ↗</a></article><article><h2>Crypto Trades</h2><p>Kafka / TimescaleDB / Parquet</p><p lang="en">Two consumers store Bitcoin and Ethereum trades for historical analysis and near-real-time monitoring.</p><p lang="az">İki Kafka istehlakçısı Bitcoin və Ethereum əməliyyatlarını tarixi təhlil və monitorinq üçün saxlayır.</p><p>Binance → Kafka → TimescaleDB + Parquet</p><a data-group="DE" href="https://github.com/nihatrza/realtime-crypto-pipeline">GitHub ↗</a></article><article><h2>Credit Risk</h2><p>Python / PostgreSQL / Power BI</p><p lang="en">Explore loan performance and credit exposure across a $304.62M portfolio.</p><p lang="az">304,62 milyon dollarlıq portfel üzrə kredit riskini və ödəniş göstəricilərini araşdırdım.</p><p>Python → PostgreSQL → Power BI</p><a data-group="BI" href="https://github.com/nihatrza/credit-risk-analytics">GitHub ↗</a></article></section>
+<noscript><style>body{overflow:auto}#catalog[hidden]{display:block;margin:120px auto 0;width:92%}nav,#stage,#caption,footer,header button{display:none}#catalog p{font-size:16px}</style></noscript>
 <script>
-const projects=[["Azerbaijan Aviation", "DE", "azerbaijan-aviation-pipeline", "Python / Apache Airflow / Oracle Cloud", "Flight data from five Azerbaijani airports is collected on a schedule. Airflow runs on Oracle Cloud and BigQuery stores the analytical model.", "Beş Azərbaycan hava limanının uçuş məlumatlarını cədvəl üzrə toplayıram. Airflow Oracle Cloud-da işləyir, analitik model isə BigQuery-də saxlanılır.", "AeroDataBox → Airflow → BigQuery → Power BI"], ["NYC Ride-Hailing", "DE", "nyc-ride-hailing-analytics-2025", "Polars / DuckDB / Power BI", "Polars processes 243.5M+ trips from 2025. A DuckDB star schema connects trip records to reporting dimensions.", "Polars ilə 2025-ci ilin 243,5 milyondan çox səfər qeydini emal edib DuckDB-də ulduz sxemi qurdum.", "TLC Parquet → Polars → DuckDB → Power BI"], ["Customer Churn", "BI", "bank-customer-churn-analytics", "Python / PostgreSQL / Power BI", "Explore how bank customer churn varies across segments and account activity.", "Bank müştərilərinin ayrılma göstəricisini seqmentlər və hesab aktivliyi üzrə müqayisə etdim.", "Python → PostgreSQL → Power BI"], ["Turbo.az", "BI", "turboaz-car-market-analysis", "Python / PostgreSQL / Power BI", "Compare asking prices across more than 3,934 vehicle listings in Azerbaijan.", "Azərbaycan avtomobil bazarında 3 934-dən çox elanın qiymətlərini müqayisə etdim.", "Turbo.az → Python → PostgreSQL → Power BI"], ["HR Analytics", "BI", "hr-analytics-attrition-risk", "Python / PostgreSQL / Power BI", "Explore patterns of employee turnover and compare retention risks across workforce groups.", "İşçi axınını araşdırdım və müxtəlif işçi qruplarında ayrılma riskini müqayisə etdim.", "Python → PostgreSQL → Power BI"], ["Supply Chain", "BI", "supply-chain-inventory-optimization", "Python / PostgreSQL / Power BI", "Compare stock levels with demand to identify inventory imbalances.", "Anbar qalığını tələbatla müqayisə edərək ehtiyat çatışmazlığı və artıqlığını araşdırdım.", "Python → PostgreSQL → Power BI"], ["E-Commerce", "BI", "ecommerce-sales-customer-analytics", "Python / PostgreSQL / Power BI", "Connect sales trends with customer purchasing behavior in SmartRetail.", "SmartRetail satış dinamikasını müştərilərin alış vərdişləri ilə birlikdə təhlil etdim.", "Python → PostgreSQL → Power BI"], ["Cinema Finance", "BI", "movies-financial-analytics", "Python / PostgreSQL / Power BI", "Compare cinema budgets and box office revenue across 1923–2023.", "1923–2023-cü illərdə filmlərin büdcələrini və kassa gəlirlərini müqayisə etdim.", "Python → PostgreSQL → Power BI"], ["Global Movie Pipeline", "DE", "global-movie-analytics-pipeline", "Airflow / BigQuery / Power BI", "Scheduled incremental loads bring TMDB data into a cloud warehouse for film performance reporting.", "TMDB məlumatlarının mərhələli yüklənməsini avtomatlaşdırıb film göstəriciləri üçün bulud anbarı qurdum.", "TMDB → Airflow → BigQuery → Power BI"], ["YouTube Trends", "DE", "youtube-global-analytics", "Python / Airflow / PostgreSQL", "Track trending videos over time across more than 100 countries.", "100-dən çox ölkədə populyar videoların zamanla necə dəyişdiyini araşdırdım.", "YouTube → Airflow → PostgreSQL"], ["NYC 311", "DE", "nyc-311-data-engineering", "AWS S3 / DuckDB / Superset", "Across 45.9M+ service requests, the median resolution was about 23 hours. Invalid closure timestamps were excluded from duration calculations.", "45,9 milyondan çox müraciət üzrə etibarlı qeydlərdə median həll müddəti təxminən 23 saat idi. Yanlış bağlanma tarixlərini müddət hesabından çıxardım.", "NYC Open Data → S3 → Polars → DuckDB → Superset"], ["Fraud Detection", "DE", "kafka-fraud-detection", "Kafka / LightGBM / PostgreSQL", "Simulated card transactions stream through Kafka for fraud scoring. A dashboard displays the model results.", "Simulyasiya edilmiş kart əməliyyatlarını Kafka üzərindən ötürüb LightGBM ilə riskini qiymətləndirdim.", "Kafka → LightGBM → PostgreSQL → Streamlit"], ["Crypto Trades", "DE", "realtime-crypto-pipeline", "Kafka / TimescaleDB / Parquet", "Two consumers store Bitcoin and Ethereum trades for historical analysis and near-real-time monitoring.", "İki Kafka istehlakçısı Bitcoin və Ethereum əməliyyatlarını tarixi təhlil və monitorinq üçün saxlayır.", "Binance → Kafka → TimescaleDB + Parquet"], ["Credit Risk", "BI", "credit-risk-analytics", "Python / PostgreSQL / Power BI", "Explore loan performance and credit exposure across a $304.62M portfolio.", "304,62 milyon dollarlıq portfel üzrə kredit riskini və ödəniş göstəricilərini araşdırdım.", "Python → PostgreSQL → Power BI"]];
+const projects=Array.from(document.querySelectorAll('#catalog article'),el=>{
+ const [title,tech,en,az,flow,repo]=el.children
+ return [title.textContent,repo.dataset.group,repo.pathname.split('/').pop(),tech.textContent,en.textContent,az.textContent,flow.textContent]
+})
 const $=x=>document.getElementById(x),tabs=[...document.querySelectorAll('nav button')],mod=(a,n)=>(a%n+n)%n,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, pad=n=>('0'+n).slice(-2)
-let az=localStorage.getItem("vhsLang")==="az",filter=0,list=[],boxes=[],s=0,T=0,H,w,d,pitch,active=-1,drag=null,skip=false,mx=0,my=0,cx=0,cy=0,tilt=0,tx=0,last=0,over=null,timer,ink=null,busy=false
-const tr=(a,b)=>az?b:a,ids=projects.map((_,i)=>i),sp=[0,1089,1201,1347,1486,0,0,0,0,0,52,190,330,466]
-const media=["vhs-a.webp","vhs-b.webp","vhs-spines.webp"];function art(el,i){
- let j=i%8;el.style.backgroundImage='url('+media[i<8?0:1]+')';el.style.backgroundSize='405% 203%';el.style.backgroundPosition=(j%4*33.3333)+'% '+(j<4?0:100)+'%'
+let az=false,filter=0,list=[],boxes=[],s=0,T=0,H,w,d,pitch,active=-1,drag=null,skip=false,mx=0,my=0,cx=0,cy=0,tilt=-2.5,tx=0,last=0,over=null,timer,busy=false
+const tr=(a,b)=>az?b:a,ids=projects.map((_,i)=>i),nativeSpines=[2,10,12], resizedCovers=[1,3,4,11,13]
+const spineStock={0:'#103a43',1:'#202321',3:'#982319',4:'#1b2733',11:'#242223',13:'#d7b58a',5:'#143f41',6:'#317664',7:'#1c2529',8:'#102839',9:'#202932'}
+// Keep face nodes mounted. Only recycled slots get a new source.
+function art(el,i,side=false){
+ const img=el.querySelector('img')||new Image()
+ if(img.dataset.face===String(i))return
+ img.dataset.face=i
+ img.alt=''
+ img.width=side?(nativeSpines.includes(i)?127:122):379
+ img.height=side?(nativeSpines.includes(i)?570:512):504
+ img.decoding='async'
+ if(el!==poster){
+  const ratio=Number(img.getAttribute("width"))/Number(img.getAttribute("height")),face=side?.23:.735
+  img.style.width=100*ratio/face+'%'
+  img.style.transformOrigin='left'
+  img.style.transform='scaleX('+face/ratio+')'
+ }
+ const iw=Number(img.getAttribute('width')),ih=Number(img.getAttribute('height'))
+ const mobile=side&&[1,2,12,13].includes(i)
+ img.fetchPriority=side?'low':i===0?'high':'auto'
+ img.sizes=side?'(max-width:767px) '+(60*iw/ih)+'vw, '+(32*iw/ih)+'vw':el===poster?'54vh':i!==0&&(drag||s!==T||!el.isConnected)?'(max-width:767px) 132px, 26vw':'(max-width:767px) 48vw, 26vw'
+ const version=side&&resizedCovers.includes(i)?'.v2.webp':'.v1.webp'
+ const file='media/'+(side?'s':'c')+i+version
+ img.srcset=side?(mobile?'media/small'+i+version+' '+Math.round(iw*448/ih)+'w, '+file+' '+iw+'w':''):'media/m'+i+'.v1.webp 240w, '+file+' 379w'
+
+ const source=el.querySelector('source')
+ if(source)source.srcset=i===0?'media/c0.v1.avif':''
+ img.src=file
+ if(!img.parentNode)el.prepend(img)
 }
+// Decode only nearby faces during idle time. Keep the initial navigation independent.
+const prepared=new Map()
+const idle=fn=>'requestIdleCallback' in window?requestIdleCallback(fn):setTimeout(fn,80)
+let prepGeneration=0
+function prepareNearby(){
+ const generation=++prepGeneration
+ if(navigator.connection?.saveData||document.hidden||sheet.open||panel.open||aboutBox.open)return
+ const plan=[[1,false],[-1,false]]
+ function step(){
+  if(generation!==prepGeneration||!plan.length||s!==T)return
+  const [offset,side]=plan.shift(),i=list[mod(Math.round(s)+offset,list.length)]
+  const key=(side?'s':'c')+i
+  if(prepared.has(key)){idle(step);return}
+  const host=document.createElement('div')
+  art(host,i,side)
+  const img=host.firstChild
+
+  img.fetchPriority='low'
+  prepared.set(key,img)
+  if(prepared.size>7)prepared.delete(prepared.keys().next().value)
+  img.decode().catch(()=>prepared.delete(key)).finally(()=>idle(step))
+ }
+ idle(step)
+}
+let prepTimer
+function scheduleNearby(){
+ clearTimeout(prepTimer)
+ prepTimer=setTimeout(prepareNearby,550)
+}
+const finePointer=matchMedia("(pointer:fine)")
+let queued=false,W=innerWidth,Y=innerHeight*.49
+function wake(){
+ if(!queued){queued=true;requestAnimationFrame(frame)}
+}
+// Tab sizes arrive after layout. A click never measures mutated content.
+const widths=[0,0,0]
+function moveBar(){
+ const left=widths.slice(0,filter).reduce((sum,w)=>sum+w,0)
+ bar.style.width='100px'
+ bar.style.transform='translateX('+left+'px) scaleX('+widths[filter]/100+')'
+}
+const tabObserver=new ResizeObserver(entries=>{
+ for(const e of entries)widths[tabs.indexOf(e.target)]=e.borderBoxSize[0].inlineSize
+ moveBar()
+})
+tabs.forEach(tab=>tabObserver.observe(tab))
 function size(){
- H=stage.offsetHeight;w=H*.23;d=H*.735;pitch=w+.008*H
- bar.style.width=tabs[filter].offsetWidth+'px';bar.style.transform='translateX('+tabs[filter].offsetLeft+'px)'
+ W=innerWidth
+ const desktop=W>=1024&&innerHeight>=600
+ Y=innerHeight*(desktop ? .515 : .49)
+ H=innerHeight<=580?innerHeight*.38:W<=767?Math.min(W*.6,innerHeight*(innerHeight<=730 ? .35 : .4)):Math.min(W*.32,innerHeight*(desktop ? .50 : .56))
+ w=H*.23;d=H*.735;pitch=w+.008*H
+ moveBar()
+ wake()
 }
 function title(i){return i?projects[i][0]:tr('Azerbaijan Aviation Pipeline','Azərbaycan Aviasiya Məlumat Axını')}
-function labels(){
+function labels(initial=false){
+ if(initial&&!az){
+  lang.ariaLabel='Switch to Azerbaijani'
+  lang.setAttribute('aria-pressed','false')
+  prev.ariaLabel='Previous project';next.ariaLabel='Next project'
+  tabs.forEach((b,j)=>b.onclick=()=>build(j))
+  return
+ }
+ $('contact').textContent=tr('Contact','Əlaqə')
+ $('value').textContent=tr('I build batch and real-time data pipelines.','Məlumatları toplu şəkildə və real vaxtda emal edən sistemlər qururam.')
  bio.textContent=tr("About me","Haqqımda");lang.ariaLabel=tr("Switch to Azerbaijani","İngilis dilinə keç");lang.setAttribute("aria-pressed",az)
 
  document.documentElement.lang=az?'az':'en';brand.textContent=tr('Nihat Rzaguluzada','Nihat Rzaquluzadə');roleName.textContent=tr('DATA ENGINEER','MƏLUMAT MÜHƏNDİSİ');city.textContent=tr('BAKU, AZ','BAKI, AZ');hint.textContent=tr('← DRAG TO EXPLORE →','← SÜRÜŞDÜRƏRƏK BAX →')
  prev.ariaLabel=tr('Previous project','Əvvəlki layihə');next.ariaLabel=tr('Next project','Növbəti layihə');stage.ariaLabel=tr('Projects','Layihələr')
  tabs.forEach((b,j)=>{b.textContent=tr(['ALL PROJECTS','DATA ENGINEERING','ANALYTICS & BI'][j],['BÜTÜN LAYİHƏLƏR','MƏLUMAT MÜHƏNDİSLİYİ','ANALİTİKA VƏ BI'][j]);b.setAttribute('aria-pressed',j===filter);b.onclick=()=>build(j)})
- size();active=-1
+ for(const q of boxes)if(q.i===0)q.el.ariaLabel=title(0)
+ if(active>=0)info.querySelector('h2').textContent=title(list[active])
+ wake()
 }
 function build(f){
- clearTimeout(timer);let old=list[active]||0;filter=f;list=ids.filter(i=>!f||projects[i][1]===(f===1?'DE':'BI'));s=T=Math.max(0,list.indexOf(old));stage.replaceChildren();labels()
- boxes=Array.from({length:list.length*5},(_,v)=>{
- let i=list[v%list.length],el=document.createElement('button');el.className='t';el.innerHTML='<i><em>#'+pad(i+1)+'</em></i><b></b>';let [a,b]=el.children;art(b,i)
- if(sp[i]){let width=i===13?110:i===1?103:127;a.style.backgroundImage='url('+media[2]+')';a.style.backgroundSize=167200/width+'% 165%';a.style.backgroundPosition=(sp[i]*100/(1672-width))+'% 48.5%'}
- else {art(a,i);a.style.backgroundSize='400% 200%';a.innerHTML+='<strong>'+projects[i][0]+'</strong>'}
- el.style.overflow="visible";let box={el,a,b,v,i,l:0};el.onclick=()=>{if(skip)return;if(Math.abs(box.r)<.5)openSheet();else T=Math.round(s+box.r)};el.ariaLabel=title(i);stage.append(el);return box})
+ clearTimeout(timer)
+ const old=list[active]??0
+ filter=f
+ list=ids.filter(i=>!f||projects[i][1]===(f===1?'DE':'BI'))
+ s=T=Math.max(0,list.indexOf(old));active=-1
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===filter))
+ moveBar()
+ wake()
+}
+function newSlot(){
+ const el=document.createElement('button')
+ el.className='t'
+ el.innerHTML='<i lang="en"><img alt=""><em></em></i><b><picture><source type="image/avif"><img alt=""></picture></b>'
+ const [a,b]=el.children
+ el.style.overflow='visible'
+ const q={el,a,b,l:0}
+ el.onclick=()=>{if(skip)return;if(Math.abs(q.r)<.5)openSheet();else{T=q.v;wake()}}
+ stage.append(el)
+ return q
+}
+function bind(q,v){
+ const i=list[mod(v,list.length)]
+ q.v=v
+ if(q.i===i)return
+ q.b.hidden=true
+ q.a.hidden=true
+ q.o=q.z=q.prevLift=undefined
+ q.i=i
+ q.el.ariaLabel=title(i)
+ q.a.children[1].textContent='#'+pad(i+1)
+ q.a.dataset.tape=i
+ q.a.classList.toggle('resized',resizedCovers.includes(i))
+ q.a.classList.toggle('coverSpine',!nativeSpines.includes(i))
+ if(!nativeSpines.includes(i))q.a.style.setProperty('--stock',spineStock[i])
+ q.l=0
+ q.prev=NaN
+ q.side=q.front=false;q.full=-1
 }
 function frame(now){
- requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000);last=now;let ease=k=>reduce?1:1-Math.exp(-dt*k)
- if(aboutBox.open)return;if(sheet.open){if(ink)ink(now);return}
+ queued=false
+ const dt=Math.min(.05,(now-last)/1000)
+ last=now
+ const ease=k=>reduce?1:1-Math.exp(-dt*k)
+ if(aboutBox.open||sheet.open||panel.open)return
  s+=(T-s)*ease(drag?18:5.2);if(Math.abs(T-s)<.0001)s=T
- let n=list.length;if(Math.abs(s)>4*n&&!drag){let z=Math.trunc(s/n)*n;s-=z;T-=z}
+ const n=list.length,center=Math.round(s)
+ const range=Math.max(1,Math.ceil((W*.5/(1+d/4100)-(d-.038*H)*.5)/pitch))
+ const radius=range+1
+ // A circular pool with one overscan slot per edge. Resize only on viewport changes.
+ while(boxes.length<radius*2+1)boxes.push(newSlot())
+ while(boxes.length>radius*2+1)boxes.pop().el.remove()
+ for(let v=center-radius;v<=center+radius;v++)bind(boxes[mod(v,boxes.length)],v)
  let id=mod(Math.round(s),n)
- if(active!==id){active=id;let i=list[id];info.innerHTML='<div><h2>'+title(i)+'</h2><div id=tech>'+projects[i][3]+'</div></div>';if(!reduce)info.firstChild.animate([{transform:'translateY('+(T<s?-105:105)+'%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});count.textContent=pad(id+1)+' / '+pad(n)}
- let dx=mx-innerWidth/2,dy=my-innerHeight*.49,hit=Math.abs(dx)<.55*d&&Math.abs(dy)<.55*H&&Math.abs(T-s)<.3&&over
- tilt+=((hit?dx/d*16:dx/innerWidth*5)-tilt)*ease(7);tx+=((hit?-dy/H*12:0)-tx)*ease(7)
- cx+=(mx-cx)*ease(16);cy+=(my-cy)*ease(16);cursor.style.setProperty('--pos',cx+'px '+cy+'px');cursor.className=hit?'open':over?.closest('button,a')?'slim':'';let label=hit?tr('OPEN ↗','AÇ ↗'):'•';if(cursor.textContent!==label)cursor.textContent=label
- for(let q of boxes){
- let {el,a,b,v}=q,m=boxes.length,r=q.r=mod(v-s+m/2,m)-m/2,u=Math.abs(r),x=r*pitch+(d-w-.038*H)*(u<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)/2)
- let hide=Math.abs(x)>innerWidth/2+d*1.5;el.hidden=hide;if(hide)continue
- let z=Math.max(0,1-u),o=z*z*(3-2*z);q.l+=((el.contains(over)&&u>.5?1:0)-q.l)*ease(12)
- el.tabIndex=u<.5?0:-1;el.setAttribute('aria-hidden',u>=.5)
- el.style.transform='translate3d('+x+'px,'+(-H*(o*.025+q.l*.045))+'px,'+(.2*H*o)+'px) rotateZ('+(-4.5*o)+'deg) rotateX('+(reduce?0:tx*o)+'deg) rotateY('+((reduce?-90:tilt-90)*o)+'deg)'
- el.style.zIndex=Math.round(100-u*4);a.style.setProperty('--shade',o*.55);b.style.setProperty('--shade',(1-o)*.5)
+ if(active!==id){
+ const first=active<0&&id===0&&!filter&&!az&&info.querySelector('h2')?.textContent===title(0)&&count.textContent==='01 / 14'
+ active=id; if(over)scheduleNearby();
+ if(!first){let i=list[id];info.querySelector('h2').textContent=title(i);$('tech').textContent=projects[i][3].split(' / ').map(name=>name.replaceAll(' ','\u00a0')).join(' / ');if(!reduce)info.firstChild.animate([{transform:'translateY('+(T<s?-105:105)+'%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});count.textContent=pad(id+1)+' / '+pad(n)}
+ else if(!reduce)info.firstChild.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})
  }
+ let dx=mx-W/2,dy=my-Y,hit=Math.abs(dx)<.55*d&&Math.abs(dy)<.55*H&&Math.abs(T-s)<.3&&over
+ tilt+=((hit?dx/d*16:dx/W*5)-tilt)*ease(7);tx+=((hit?-dy/H*12:0)-tx)*ease(7)
+ if(finePointer.matches&&!reduce){
+ cx+=(mx-cx)*ease(16);cy+=(my-cy)*ease(16);cursor.style.setProperty('--pos',cx+'px '+cy+'px');cursor.className=hit?'open':over?.closest('button,a')?'slim':'';let label=hit?tr('OPEN ↗','AÇ ↗'):'•';if(cursor.textContent!==label)cursor.textContent=label
+ }else{cx=mx;cy=my}
+ let moving=s!==T||Math.abs(cx-mx)+Math.abs(cy-my)>.15||Math.abs(tilt-(hit?dx/d*16:dx/W*5))+Math.abs(tx-(hit?-dy/H*12:0))>.008
+ for(let q of boxes){
+ let {el,a,b,v,i}=q,r=q.r=v-s,u=Math.abs(r),x=r*pitch+(d-w+.155*H)*(u<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)/2)
+ if(u>range+.5||r< -n/2||r>=n/2){
+  if(!el.hidden){el.hidden=true;q.prev=NaN;el.tabIndex=-1;q.selected=false;el.setAttribute('aria-hidden','true')}
+  continue
+ }
+ if(el.hidden)el.hidden=false
+ // Edge-on faces still project onto neighbouring tapes under perspective.
+ if(b.hidden!==(u>=1))b.hidden=u>=1
+ if(a.hidden!==(u===0))a.hidden=u===0
+ if(u<1&&!q.front){art(b,i);q.front=true}
+ if(u===0&&q.front&&i!==0&&q.full!==i){
+  b.querySelector('img').sizes='(max-width:767px) 48vw, 26vw'
+  q.full=i
+ }
+ if(u>0&&!q.side){art(a,i,true);q.side=true}
+ let z=Math.max(0,1-u),o=z*z*(3-2*z);q.l+=((el.contains(over)&&u>.5?1:0)-q.l)*ease(12)
+ if(q.l>.001&&q.l<.999)moving=true
+ if(q.selected!==(v===center)){
+  q.selected=v===center;el.tabIndex=q.selected?0:-1;el.setAttribute('aria-hidden',!q.selected)
+ }
+ if(q.prev===r&&q.l===q.prevLift&&q.h===H&&(u>=1||q.tilt===tilt&&q.tx===tx))continue
+ q.tilt=tilt;q.tx=tx
+ q.prev=r;q.prevLift=q.l;q.h=H
+ el.style.transform='translate3d('+x+'px,'+(-H*(o*.025+q.l*.045))+'px,'+(.2*H*o)+'px) rotateZ('+(-4.5*o)+'deg) rotateX('+(reduce?0:tx*o)+'deg) rotateY('+((reduce?-90:tilt-90)*o)+'deg)'
+ const layer=u<.5?100:u<1?96:90
+ if(q.z!==layer){el.style.zIndex=layer;q.z=layer}
+ if(q.o!==o){
+  a.style.setProperty('--shade',o*.55);b.style.setProperty('--shade',(1-o)*.5)
+  q.o=o
+ }
+ }
+ if(moving)wake()
 }
-lang.onclick=()=>{az=!az;localStorage.setItem("vhsLang",az?"az":"en");build(filter)}
+for(const event of ['pointermove','pointerup','pointercancel','click','keydown','wheel'])addEventListener(event,wake,{passive:true})
+let requestedAZ,languageFrame
+lang.onclick=()=>{
+ requestedAZ=!(requestedAZ??az)
+ lang.setAttribute('aria-pressed',requestedAZ)
+ // Paint the selection first. Coalesce rapid toggles into a single language update.
+ cancelAnimationFrame(languageFrame)
+ languageFrame=requestAnimationFrame(()=>{
+  languageFrame=requestAnimationFrame(()=>{
+   if(requestedAZ===az)return
+   az=requestedAZ
+   labels()
+   idle(()=>{try{localStorage.setItem("vhsLang",az?"az":"en")}catch{}})
+  })
+ })
+}
 prev.onclick=()=>T=Math.round(T)-1;next.onclick=()=>T=Math.round(T)+1
-onkeydown=e=>{if(sheet.open||aboutBox.open)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();if(e.key==='Enter'&&e.target===document.body)openSheet()}
-addEventListener('wheel',e=>{if(sheet.open||aboutBox.open||e.ctrlKey)return;e.preventDefault();T+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?16:1)/pitch*.5;clearTimeout(timer);timer=setTimeout(()=>T=Math.round(T),160)},{passive:false})
+onkeydown=e=>{if(sheet.open||panel.open||aboutBox.open)return;if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();if(e.key==='Enter'&&e.target===document.body)openSheet()}
+addEventListener('wheel',e=>{if(sheet.open||panel.open||aboutBox.open||e.ctrlKey)return;e.preventDefault();T+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?16:1)/pitch*.5;clearTimeout(timer);timer=setTimeout(()=>{T=Math.round(T);wake()},160)},{passive:false})
 stage.onclick=e=>{if(skip||e.target.closest('.t'))return;let x=e.clientX-innerWidth/2;if(Math.abs(x)<d*.54)openSheet();else T=Math.round(s)+Math.sign(x)*Math.max(1,Math.ceil((Math.abs(x)-d*.54)/(pitch*1.09)))}
+stage.addEventListener('pointerenter',()=>{if(!drag)scheduleNearby()})
 stage.onpointerdown=e=>{skip=false;drag=[e.clientX,T];clearTimeout(timer)}
-onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
+onpointermove=e=>{mx=e.clientX;my=e.clientY;over=e.target;document.body.classList.toggle('fine',finePointer.matches&&e.pointerType==='mouse'&&!sheet.open&&!aboutBox.open&&!panel.open&&!reduce);if(drag&&(skip||Math.abs(mx-drag[0])>5)){skip=true;T=drag[1]-(mx-drag[0])/pitch}}
 onpointerup=onpointercancel=()=>{if(drag){T=Math.round(T);drag=null;setTimeout(()=>skip=false,100)}}
 onresize=size
+new ResizeObserver(([entry])=>{
+ const h=entry.contentRect.height
+ if(h&&Math.abs(h-H)>.5){H=h;w=H*.23;d=H*.735;pitch=w+.008*H;wake()}
+}).observe(stage)
 let rect,origin
 function paper(back){
- let a={clipPath:'inset('+rect.top+'px '+(innerWidth-rect.right)+'px '+(innerHeight-rect.bottom)+'px '+rect.left+'px round 4px)',transform:'rotate(-4.5deg)'},b={clipPath:'inset(0)',transform:'none'}
+ const x=rect.left+rect.width/2-W/2,y=rect.top+rect.height/2-innerHeight/2
+ const a={transform:'translate('+x+'px,'+y+'px) rotate(-4.5deg) scale('+rect.width/W+','+rect.height/(innerHeight)+')'},b={transform:'none'}
  return sheet.animate(back?[b,a]:[a,b],{duration:reduce?1:back?850:1050,easing:'cubic-bezier(.76,0,.18,1)'})
 }
+let opening=0
+const cases={0:'aviation',1:'nyc-ride-hailing',10:'nyc-311',12:'real-time-crypto'}
 function openSheet(){
- if(sheet.open||busy)return
- clearTimeout(timer);T=Math.round(s);let i=list[active],p=projects[i];origin=boxes.find(q=>Math.abs(q.r)<.501).el;rect=origin.lastChild.getBoundingClientRect();document.body.classList.remove('fine')
- closeBtn.textContent=tr('← CLOSE','← BAĞLA');sheet.ariaLabel=title(i);art(poster,i)
+ if(sheet.open||busy||active<0)return
+ clearTimeout(timer);T=Math.round(s);let i=list[active],p=projects[i];origin=boxes[mod(T,boxes.length)].el;rect={width:d*1.12,height:H*1.11,left:W/2-d*.56,top:Y-H*.58};document.body.classList.remove('fine')
+ closeBtn.textContent=tr('← CLOSE','← BAĞLA')
+ sheet.ariaLabel=title(i)
+ // Start with the paper, populate only the currently open sheet after first paint.
+ const token=++opening
+ sheet.showModal()
+ paper(false)
+ const populate=()=>{
+ if(!sheet.open||token!==opening||busy)return
+ poster.replaceChildren();art(poster,i)
  let items=['<code>'+pad(i+1)+' / '+tabs[p[1]==='DE'?1:2].textContent+'</code>','<h2>'+title(i)+'</h2>','<code>'+p[3]+'</code>','<p>'+tr(p[4],p[5])+'</p>','<p>'+p[6]+'</p>','<a target="_blank" href="https://github.com/nihatrza/'+p[2]+'">'+tr('View on GitHub','GitHub-da bax')+' ↗</a>']
+ if(cases[i])items[5]='<a class="case" href="projects/'+cases[i]+'/">'+tr('Explore project','Layihəyə bax')+'</a>'+items[5]
  $('copy').innerHTML=items.map(v=>'<div><span>'+v+'</span></div>').join('')
- sheet.showModal();sheet.scrollTop=0;paper(false)
+ 
  if(reduce)return
- document.querySelectorAll('article span').forEach((v,j)=>v.animate([{transform:'translateY(110%)'},{transform:'none'}],{delay:620+j*75,duration:900,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'}))
- let start=performance.now(),points=[[32,37,0],[72,67,120],[53,13,220],[19,84,300],[84,28,360],[55,95,420],[49,52,180]]
- poster.style.maskImage='linear-gradient(transparent,transparent)'
- ink=time=>{let t=time-start-520;poster.style.maskImage=points.map(([x,y,l])=>'radial-gradient(circle at '+x+'% '+y+'%,black '+(Math.max(0,1-Math.pow(1-Math.min(1,(t-l)/1250),3))*poster.offsetHeight)+'px,transparent 0)').join(',');if(t>1700){ink=null;poster.style.maskImage='none'}}
+ sheet.querySelectorAll('article span').forEach((v,j)=>v.animate([{transform:'translateY(110%)'},{transform:'none'}],{delay:620+j*75,duration:900,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'}))
+ const image=poster.firstChild
+ image.style.opacity=0
+ import('./media/ink.v2.js').then(({reveal})=>{
+  if(image.isConnected&&sheet.open&&!busy)reveal(poster,image)
+ }).catch(()=>image.style.opacity=1)
+ }
+ if(reduce)populate()
+ else requestAnimationFrame(()=>requestAnimationFrame(populate))
 }
 sheet.oncancel=e=>{e.preventDefault();closeBtn.click()}
-closeBtn.onclick=async()=>{if(busy)return;busy=true;await paper(true).finished;sheet.close();ink=null;busy=false;origin.focus({preventScroll:true})}
+closeBtn.onclick=async()=>{if(busy)return;busy=true
+ await paper(true).finished
+ sheet.close()
+ $('copy').replaceChildren()
+ poster.replaceChildren()
+ busy=false
+ wake()
+ if(document.activeElement!==origin)origin.focus({preventScroll:true})}
+sheet.addEventListener('close',wake)
+const panel=$('actions')
+function showActions(cv){
+ document.body.classList.remove('fine')
+ $('feedback').textContent=''
+ $('panelTitle').textContent=cv?tr('Choose a CV','CV seç'):tr('Contact','Əlaqə')
+ $('exitAction').ariaLabel=tr('Close','Bağla')
+ $('mailList').hidden=cv
+ $('cvList').hidden=!cv
+ for(const row of $('cvList').children){
+  for(const a of row.querySelectorAll('a')){
+   a.textContent=a.hasAttribute('download')?tr('Download','Yüklə'):tr('Open PDF','PDF-i aç')
+   a.ariaLabel=a.textContent+' · '+row.firstChild.textContent
+  }
+ }
+ $('sendMail').textContent=tr('Email me','Email yaz')
+ $('copyMail').textContent=tr('Copy email','Emaili kopyala')
+ panel.showModal()
+}
+$('cv').onclick=()=>showActions(true)
+$('contact').onclick=()=>showActions(false)
+$('exitAction').onclick=()=>panel.close()
+panel.onclose=wake
+panel.onclick=e=>{
+ if(e.target!==panel)return
+ const r=panel.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()
+}
+$('copyMail').onclick=async()=>{
+ const address=$('mailAddress')
+ try{
+  await navigator.clipboard.writeText(address.textContent)
+  $('feedback').textContent=tr('Email copied','Email kopyalandı')
+ }catch{
+  const selection=getSelection()
+  selection.selectAllChildren(address)
+  $('feedback').textContent=tr('Copy the selected address manually.','Seçilmiş ünvanı əl ilə kopyala.')
+ }
+}
 const aboutBox=$("about")
+aboutBox.addEventListener('close',wake)
 bio.onclick=()=>{
  document.body.classList.remove("fine")
  $("dismiss").textContent=tr("← CLOSE","← BAĞLA")
@@ -146,5 +495,8 @@ bio.onclick=()=>{
 }
 $('dismiss').onclick=()=>aboutBox.close()
 aboutBox.onclick=e=>{if(e.target===aboutBox){let b=aboutBox.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)aboutBox.close()}}
-build(0);requestAnimationFrame(frame)
+try{az=localStorage.getItem('vhsLang')==='az'}catch{}
+size();labels(true);build(0)
+const tape=Number(new URLSearchParams(location.search).get('tape'))
+if(Number.isInteger(tape)&&ids.includes(tape))s=T=tape
 </script></html>

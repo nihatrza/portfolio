@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azerbaijan Aviation | Nihat Rzaguluzada</title>
+<meta name="description" content="The December 2026 Power BI report showed an average arrival delay of 10.3 minutes. Its 3,135 records include scheduled and expected flights.">
+<link rel="stylesheet" href="../case.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script>
+</head>
+<body>
+<header><a href="../../?tape=0"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h19" stroke="currentColor" fill="none" stroke-width="2"/></svg><span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a>
+<button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img width="379" height="504" fetchpriority="high" src="../../media/c0.v1.webp" alt="">
+<a class="github" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></aside>
+<article>
+<div class="tag">VHS / #01 &nbsp; · &nbsp; <span lang="en">DATA ENGINEERING</span><span lang="az">MƏLUMAT MÜHƏNDİSLİYİ</span></div>
+<h1>Azerbaijan Aviation</h1>
+<div class="stat"><strong><span lang="en">3,135</span><span lang="az">3 135</span></strong><span lang="en">flight records · December 2026</span><span lang="az">uçuş qeydi · dekabr 2026</span></div>
+<a class="ref" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline/blob/b1403b245c62ed00e3b0b2a73b83a4f06ee42166/README.md?plain=1#L74-L88">README · L74–88</a>
+<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">How do you compare delays across five airports when the feed can repeat flights and omit departure times?</span><span lang="az">Uçuş qeydləri təkrarlananda və faktiki uçuş vaxtı çatışmayanda beş hava limanı üzrə gecikmələri necə müqayisə etmək olar?</span></p><a class="ref" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline/blob/b1403b245c62ed00e3b0b2a73b83a4f06ee42166/README.md?plain=1#L58-L70">README · L58–70</a></section>
+<section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">I scheduled AeroDataBox imports with Airflow on Oracle Cloud. In Pandas, I kept the latest row for each flight number, date and origin. When departure times were missing, I used the difference between actual and scheduled arrival.</span><span lang="az">Oracle Cloud-da Airflow vasitəsilə AeroDataBox-dan məlumatların yüklənməsini planlaşdırdım. Pandas-da reys nömrəsi, tarix və çıxış hava limanı eyni olan qeydlərin sonuncusunu saxladım. Uçuş vaxtı çatışmayanda faktiki və planlaşdırılan eniş vaxtları arasındakı fərqdən istifadə etdim.</span></p><a class="ref" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline/blob/b1403b245c62ed00e3b0b2a73b83a4f06ee42166/README.md?plain=1#L153-L177">README · L153–177</a></section>
+<section><h2><span lang="en">Architecture &amp; tools</span><span lang="az">Arxitektura və alətlər</span></h2><div class="flow"><b>AeroDataBox</b><i aria-hidden="true"></i><b>Airflow · Pandas</b><i aria-hidden="true"></i><b>BigQuery</b><i aria-hidden="true"></i><b>Power BI</b></div><a class="ref" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline/blob/b1403b245c62ed00e3b0b2a73b83a4f06ee42166/README.md?plain=1#L92-L123">README · L92–123</a></section>
+<section><h2><span lang="en">Result</span><span lang="az">Nəticə</span></h2><p><span lang="en">The December 2026 Power BI report showed an average arrival delay of 10.3 minutes. Its 3,135 records include scheduled and expected flights.</span><span lang="az">2026-cı ilin dekabrına aid Power BI hesabatında orta eniş gecikməsi 10,3 dəqiqə idi. 3 135 qeydə planlaşdırılan və gözlənilən uçuşlar da daxildir.</span></p><a class="ref" href="https://github.com/nihatrza/azerbaijan-aviation-pipeline/blob/b1403b245c62ed00e3b0b2a73b83a4f06ee42166/README.md?plain=1#L74-L88">README · L74–88</a></section>
+</article>
+</main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer>
+</body></html>
