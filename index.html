@@ -12,7 +12,7 @@
 
 *{box-sizing:border-box}body{margin:0;background:#f9ecda;color:#12100e;font:700 1.15vw Shelf,Arial,sans-serif;overflow:hidden;user-select:none;--blue:#141fff;--h:min(56svh,32vw);--w:calc(.23 * var(--h));--d:calc(.735 * var(--h))}
 body:after,dialog:after{content:'';position:fixed;inset:0;pointer-events:none;background:url("media/paper.v1.webp");z-index:150}
-button,a{background:none;color:inherit;font:inherit;border:none;padding:0;text-decoration:none;cursor:pointer}a:hover{color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid blue;outline-offset:3px}
+button,a{background:none;color:inherit;font:inherit;border:none;padding:0;text-decoration:none;cursor:pointer}@media (hover: hover){a:hover{color:var(--blue)}}button:focus-visible,a:focus-visible{outline:3px solid blue;outline-offset:3px}
 header,footer{position:absolute;left:2.4%;right:2.4%;display:flex;align-items:center;justify-content:space-between}header{top:1%}h1,h2{font-size:min(2.78vw,5vh);letter-spacing:-.034em;margin:0;font-weight:800;-webkit-text-stroke:.012em}small,footer,nav,#tech,code{font:bold min(1vw,1.85vh) monospace;letter-spacing:.08em}small{letter-spacing:.42em;display:block;margin-top:4px}header div{display:flex;gap:2.5vw;align-self:flex-start;margin-top:1.5vh}nav{position:absolute;top:11%;left:50%;transform:translate(-50%,-50%);display:flex;white-space:nowrap}nav button{padding:.55em 1.25em;z-index:1}nav button[aria-pressed=true]{color:white}#bar{position:absolute;background:var(--blue);height:100%;transition:transform .45s}
 #stage{position:absolute;width:100%;top:49%;height:var(--h);transform:translateY(-50%);perspective:2200px;touch-action:pan-y}
 .t{will-change:transform;position:absolute;top:50%;left:50%;transform-style:preserve-3d}
@@ -29,7 +29,7 @@ header,footer{position:absolute;left:2.4%;right:2.4%;display:flex;align-items:ce
 .t i.coverSpine img{height:93%;clip-path:inset(0 0 2.8% 0)}
 .t i.resized img{height:91.5%;clip-path:inset(0 0 1.2% 0)}
 .t i.coverSpine em{top:91%;height:6.4%;width:56%;left:22%}
-#caption{position:absolute;top:89%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;width:100%;gap:4vw;text-align:center}#info{overflow:hidden;min-width:36vw}#tech{margin-top:.4em}#caption>button{width:max(44px,3vw);aspect-ratio:1;border:1.6px solid;border-radius:50%;font-size:max(20px,1.7vw)}#caption>button:hover,dialog a:hover{background:var(--blue);color:white}footer{bottom:2%}
+#caption{position:absolute;top:89%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;width:100%;gap:4vw;text-align:center}#info{overflow:hidden;min-width:36vw}#tech{margin-top:.4em}#caption>button{width:max(44px,3vw);aspect-ratio:1;border:1.6px solid;border-radius:50%;font-size:max(20px,1.7vw)}@media (hover: hover){#caption>button:hover,dialog a:hover{background:var(--blue);color:white}}footer{bottom:2%}
 #cursor{pointer-events:none;position:fixed;left:-25px;top:-25px;width:50px;height:50px;border:1.5px solid;border-radius:50%;display:grid;place-items:center;font:900 9px Arial;z-index:220;transition:transform .32s;translate:var(--pos);visibility:hidden}
 #cursor.open{background:var(--blue);color:white;border:none;transform:scale(1.75)}#cursor.slim{transform:scale(.65)}
 body.fine,body.fine :is(button,a){cursor:none}body.fine #cursor{visibility:visible}
@@ -46,7 +46,7 @@ header div{align-items:center;margin-top:0;gap:2vw}#lang{display:flex;position:r
 #lang:before{content:'';position:absolute;inset:3px 50% 3px 3px;border-radius:24px;background:var(--blue);transition:transform .32s}
 #lang[aria-pressed=true]:before{transform:translateX(100%)}
 #lang[aria-pressed=false] span:first-child,#lang[aria-pressed=true] span:last-child{color:white}
-#bio:hover{color:var(--blue)}
+@media (hover: hover){#bio:hover{color:var(--blue)}}
 #about{background:#fcf0df;max-width:960px;width:92vw;max-height:94svh;height:auto;margin:auto;display:none;padding:68px 5vw 46px}
 #about[open]{display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center}
 #about::backdrop{background:#211b1699}
@@ -84,7 +84,7 @@ small,footer,nav,#tech,code{font-size:max(12px,min(1vw,1.85vh))}
 header div{gap:clamp(10px,1.6vw,34px)}
 .action{padding:9px 16px;border:1px solid;border-radius:30px;line-height:1.15}
 #contact,.case{background:var(--blue);color:white;border-color:var(--blue)}
-#contact:hover,.case:hover{background:#12100e;border-color:#12100e}
+@media (hover: hover){#contact:hover,.case:hover{background:#12100e;border-color:#12100e}}
 .case{margin-right:8px;margin-bottom:6px}
 @media(min-width:768px){nav{top:min(15.8%,calc(49% - var(--h)/2 - 5vh))}header{flex-wrap:nowrap}header section{max-width:41vw}header div{gap:1.1vw}}
 @media(min-width:1024px) and (min-height:600px){
@@ -119,17 +119,23 @@ header div{gap:clamp(10px,1.6vw,34px)}
 #actions #exitAction{position:absolute;left:auto;right:18px;top:18px;border-radius:50%;font-size:21px;width:42px;height:42px;padding:0}
 #actions .row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 0;border-top:1px solid #211b1640}
 #actions a,#actions #copyMail{font:700 15px Shelf,Arial,sans-serif;padding:12px;border-radius:6px;text-align:center}
-#actions .primary,#actions #copyMail:hover,#actions #exitAction:hover{background:var(--blue);color:white;border:1px solid var(--blue)}
-#actions .primary:hover{background:#17110c}
+#actions .primary{background:var(--blue);color:white;border:1px solid var(--blue)}
+@media (hover: hover){#actions #copyMail:hover,#actions #exitAction:hover{background:var(--blue);color:white;border:1px solid var(--blue)}}
+@media (hover: hover){#actions .primary:hover{background:#17110c}}
 #actions h3{margin:0 0 8px;font-size:18px}
 #mailAddress{user-select:all;overflow-wrap:anywhere;font:16px monospace;display:block;margin-bottom:16px}
 #feedback{font:700 14px Shelf,Arial,sans-serif;min-height:20px}
 @media(max-width:440px){#actions{padding:20px}#actions a,#actions #copyMail{font-size:14px;padding:12px 8px}}
+@media(max-width:767px){
+ nav{width:calc(100% - 8vw);max-width:none;align-items:stretch}
+ nav button{flex:1 1 auto;padding-inline:3px;min-width:0}
+ #tech{text-wrap:balance;line-height:1.4}
+}
 </style>
 <header><section><h1 id=brand>Nihat Rzaguluzada</h1><small id=roleName>DATA ENGINEER</small><p id="value">I build batch and real-time data pipelines.</p></section><div><button id="bio">About me</button><a href="https://github.com/nihatrza" target=_blank>GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/nihat-rzaguluzada/" target=_blank>LinkedIn <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><button class="action" id="cv" aria-haspopup="dialog">CV</button><button id="contact" class="action" aria-haspopup="dialog">Contact</button><button id=lang><span>EN</span><span>AZ</span></button></div></header>
 <nav><i id=bar></i><button aria-pressed="true">ALL PROJECTS</button><button>DATA ENGINEERING</button><button>ANALYTICS &amp; BI</button></nav>
 <section id=stage aria-label="Projects"></section>
-<section id=caption><button id=prev>←</button><div id=info aria-live=polite><div><h2>Azerbaijan Aviation Pipeline</h2><div id=tech>Python / Apache Airflow / Oracle Cloud</div></div></div><button id=next>→</button></section>
+<section id=caption><button id=prev>←</button><div id=info aria-live=polite><div><h2>Azerbaijan Aviation Pipeline</h2><div id=tech>Python / Apache&nbsp;Airflow / Oracle&nbsp;Cloud</div></div></div><button id=next>→</button></section>
 <footer><span id=city>BAKU, AZ</span><span id=hint>← DRAG TO EXPLORE →</span><span id=count>01 / 14</span></footer><div id=cursor></div>
 <dialog id="actions" aria-labelledby="panelTitle">
 <button id="exitAction" aria-label="Close">×</button><h2 id="panelTitle"></h2>
@@ -288,6 +294,9 @@ function bind(q,v){
  const i=list[mod(v,list.length)]
  q.v=v
  if(q.i===i)return
+ q.b.hidden=true
+ q.a.hidden=true
+ q.o=q.z=q.prevLift=undefined
  q.i=i
  q.el.ariaLabel=title(i)
  q.a.children[1].textContent='#'+pad(i+1)
@@ -317,7 +326,7 @@ function frame(now){
  if(active!==id){
  const first=active<0&&id===0&&!filter&&!az&&info.querySelector('h2')?.textContent===title(0)&&count.textContent==='01 / 14'
  active=id; if(over)scheduleNearby();
- if(!first){let i=list[id];info.querySelector('h2').textContent=title(i);$('tech').textContent=projects[i][3];if(!reduce)info.firstChild.animate([{transform:'translateY('+(T<s?-105:105)+'%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});count.textContent=pad(id+1)+' / '+pad(n)}
+ if(!first){let i=list[id];info.querySelector('h2').textContent=title(i);$('tech').textContent=projects[i][3].split(' / ').map(name=>name.replaceAll(' ','\u00a0')).join(' / ');if(!reduce)info.firstChild.animate([{transform:'translateY('+(T<s?-105:105)+'%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});count.textContent=pad(id+1)+' / '+pad(n)}
  else if(!reduce)info.firstChild.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})
  }
  let dx=mx-W/2,dy=my-Y,hit=Math.abs(dx)<.55*d&&Math.abs(dy)<.55*H&&Math.abs(T-s)<.3&&over
@@ -327,18 +336,21 @@ function frame(now){
  }else{cx=mx;cy=my}
  let moving=s!==T||Math.abs(cx-mx)+Math.abs(cy-my)>.15||Math.abs(tilt-(hit?dx/d*16:dx/W*5))+Math.abs(tx-(hit?-dy/H*12:0))>.008
  for(let q of boxes){
- let {el,a,b,v,i}=q,r=q.r=v-s,u=Math.abs(r),x=r*pitch+(d-w-.038*H)*(u<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)/2)
- if(u>range+.5){
+ let {el,a,b,v,i}=q,r=q.r=v-s,u=Math.abs(r),x=r*pitch+(d-w+.155*H)*(u<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)/2)
+ if(u>range+.5||r< -n/2||r>=n/2){
   if(!el.hidden){el.hidden=true;q.prev=NaN;el.tabIndex=-1;q.selected=false;el.setAttribute('aria-hidden','true')}
   continue
  }
  if(el.hidden)el.hidden=false
+ // Edge-on faces still project onto neighbouring tapes under perspective.
+ if(b.hidden!==(u>=1))b.hidden=u>=1
+ if(a.hidden!==(u===0))a.hidden=u===0
  if(u<1&&!q.front){art(b,i);q.front=true}
  if(u===0&&q.front&&i!==0&&q.full!==i){
   b.querySelector('img').sizes='(max-width:767px) 48vw, 26vw'
   q.full=i
  }
- if(u>.001&&!q.side){art(a,i,true);q.side=true}
+ if(u>0&&!q.side){art(a,i,true);q.side=true}
  let z=Math.max(0,1-u),o=z*z*(3-2*z);q.l+=((el.contains(over)&&u>.5?1:0)-q.l)*ease(12)
  if(q.l>.001&&q.l<.999)moving=true
  if(q.selected!==(v===center)){
