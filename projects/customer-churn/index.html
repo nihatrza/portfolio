@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Churn | Nihat Rzaguluzada</title>
+<meta name="description" content="Which customer groups have the highest exit rates?">
+<link rel="stylesheet" href="../study.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script></head>
+<body>
+<header><a href="../../?tape=2">← <span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a><button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img src="../../media/c2.v1.webp" width="379" height="504" alt="">
+<a class="github" href="https://github.com/nihatrza/bank-customer-churn-analytics"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span></a></aside>
+<article>
+<div class="tag">VHS / #3 &nbsp; · &nbsp; <span lang="en">Analytics &amp; BI</span><span lang="az">Analitika və BI</span></div>
+<h1>Customer Churn</h1>
+<div class="metrics"><div><strong><span lang="en">≈32.44%</span><span lang="az">≈32,44%</span></strong><span lang="en">Germany churn</span><span lang="az">Almaniyada itki</span></div><div><strong><span lang="en">51.12%</span><span lang="az">51,12%</span></strong><span lang="en">Churn at 46–60</span><span lang="az">46–60 yaşda itki</span></div></div>
+<a class="source" href="https://github.com/nihatrza/bank-customer-churn-analytics/blob/924627be5a71e4c6d8a571cd9bc9b54dfd6f6f95/README.md?plain=1#L58-L70">README · L58–70</a>
+<div class="tools">Python / PostgreSQL / Power BI</div>
+<section><h2><span lang="en">Business question</span><span lang="az">Biznes sualı</span></h2><p><span lang="en">Which customer groups have the highest exit rates?</span><span lang="az">Hansı müştəri qrupları bankdan daha çox ayrılır?</span></p><a class="source" href="https://github.com/nihatrza/bank-customer-churn-analytics/blob/924627be5a71e4c6d8a571cd9bc9b54dfd6f6f95/README.md?plain=1#L1-L40">README · L1–40</a></section><section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">The report groups sample accounts by market, age and product count. A complaint recorded at or after exit could leak the outcome into a model. Verify timestamps before using it for prediction. The repository does not confirm whether the sample is synthetic.</span><span lang="az">Nümunə hesabları ölkə, yaş və məhsul sayına görə qruplaşdırdım. Ayrılma zamanı və ya sonra yazılan şikayət nəticəni modelə sızdıra bilər. Proqnoz üçün əvvəlcə qeyd vaxtını yoxlamaq lazımdır. Reponun sənədlərində nümunənin sintetik olub-olmadığı göstərilmir.</span></p><a class="source" href="https://github.com/nihatrza/bank-customer-churn-analytics/blob/924627be5a71e4c6d8a571cd9bc9b54dfd6f6f95/README.md?plain=1#L25-L55">README · L25–55</a></section><section><h2><span lang="en">Findings</span><span lang="az">Əsas nəticələr</span></h2><p><span lang="en">Single-product customers accounted for 69.14% of all departures.</span><span lang="az">Ayrılan müştərilərin 69,14%-i yalnız bir məhsuldan istifadə edirdi.</span></p><a class="source" href="https://github.com/nihatrza/bank-customer-churn-analytics/blob/924627be5a71e4c6d8a571cd9bc9b54dfd6f6f95/README.md?plain=1#L58-L70">README · L58–70</a></section><section><h2><span lang="en">Business recommendation</span><span lang="az">Biznes tövsiyəsi</span></h2><p><span lang="en">Compare retention by age within the single-product group before testing offers.</span><span lang="az">Təklifləri sınaqdan keçirməzdən əvvəl bir məhsul işlədən müştərilərin bankda qalma nisbətini yaş üzrə müqayisə edin.</span></p><a class="source" href="https://github.com/nihatrza/bank-customer-churn-analytics/blob/924627be5a71e4c6d8a571cd9bc9b54dfd6f6f95/README.md?plain=1#L58-L70">README · L58–70</a></section>
+<section><h2><span lang="en">Dashboard</span><span lang="az">Analitik panel</span></h2>
+<a class="shot" href="dashboard.v1.webp" target="_blank" rel="noopener"><img src="dashboard.v1.webp" width="1600" height="925" loading="lazy" alt="Customer Churn dashboard"><span lang="en">Open full image</span><span lang="az">Tam ölçüdə aç</span></a>
+<a class="source" href="https://github.com/nihatrza/bank-customer-churn-analytics/blob/924627be5a71e4c6d8a571cd9bc9b54dfd6f6f95/images/01_overview_page.png"><span lang="en">Original screenshot</span><span lang="az">Orijinal görüntü</span></a></section>
+</article></main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer></body></html>
