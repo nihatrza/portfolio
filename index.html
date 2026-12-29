@@ -477,16 +477,27 @@ addEventListener('popstate',async()=>{
  busy=true
  const href=destination
  destination=null
- if(!href)await paper(true).finished
+ // Leave the painted panel in place until the new document takes over.
+ if(href){
+  busy=false
+  location.assign(href)
+  return
+ }
+ await paper(true).finished
+ restoreShelf()
+})
+addEventListener('pageshow',event=>{
+ // A cached shelf still contains the panel visible at departure.
+ if(event.persisted&&sheet.open&&!history.state?.vhsPanel)restoreShelf()
+})
+function restoreShelf(){
  sheet.close()
  $('copy').replaceChildren()
  poster.replaceChildren()
  busy=false
  wake()
  if(document.activeElement!==origin)origin.focus({preventScroll:true})
- // Navigate from the shelf so Back never reopens the dialog, even with BFCache.
- if(href)location.assign(href)
-})
+}
 sheet.addEventListener('close',wake)
 const panel=$('actions')
 function showActions(cv){
