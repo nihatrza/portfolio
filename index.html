@@ -424,6 +424,13 @@ function openSheet(){
  sheet.ariaLabel=title(i)
  // Start with the paper, populate only the currently open sheet after first paint.
  const token=++opening
+ // Persist the exact shelf before adding a disposable dialog entry.
+ const url=new URL(location.href)
+ url.searchParams.set('tape',i)
+ url.searchParams.set('filter',filter)
+ url.searchParams.set('lang',az?'az':'en')
+ history.replaceState(null,'',url)
+ history.pushState({vhsPanel:true},'',url)
  sheet.showModal()
  paper(false)
  const populate=()=>{
@@ -451,14 +458,35 @@ function openSheet(){
  else requestAnimationFrame(()=>requestAnimationFrame(populate))
 }
 sheet.oncancel=e=>{e.preventDefault();closeBtn.click()}
-closeBtn.onclick=async()=>{if(busy)return;busy=true
- await paper(true).finished
+let destination=null
+function leaveSheet(href=null){
+ if(busy||!sheet.open)return
+ busy=true
+ destination=href
+ history.back()
+}
+closeBtn.onclick=()=>leaveSheet()
+sheet.addEventListener('click',event=>{
+ const link=event.target.closest('a.case')
+ if(!link||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ leaveSheet(link.href)
+})
+addEventListener('popstate',async()=>{
+ if(!sheet.open)return
+ busy=true
+ const href=destination
+ destination=null
+ if(!href)await paper(true).finished
  sheet.close()
  $('copy').replaceChildren()
  poster.replaceChildren()
  busy=false
  wake()
- if(document.activeElement!==origin)origin.focus({preventScroll:true})}
+ if(document.activeElement!==origin)origin.focus({preventScroll:true})
+ // Navigate from the shelf so Back never reopens the dialog, even with BFCache.
+ if(href)location.assign(href)
+})
 sheet.addEventListener('close',wake)
 const panel=$('actions')
 function showActions(cv){
@@ -513,7 +541,11 @@ bio.onclick=()=>{
 $('dismiss').onclick=()=>aboutBox.close()
 aboutBox.onclick=e=>{if(e.target===aboutBox){let b=aboutBox.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)aboutBox.close()}}
 try{az=localStorage.getItem('vhsLang')==='az'}catch{}
-size();labels(true);build(0)
-const tape=Number(new URLSearchParams(location.search).get('tape'))
-if(Number.isInteger(tape)&&ids.includes(tape))s=T=tape
+const params=new URLSearchParams(location.search)
+const tape=Number(params.get('tape'))
+const group=Number(params.get('filter'))
+if(['en','az'].includes(params.get('lang')))az=params.get('lang')==='az'
+size();labels(true);build(group===1||group===2?group:0)
+if(list.includes(tape))s=T=list.indexOf(tape)
+if(history.state?.vhsPanel)history.replaceState(null,'')
 </script></html>
