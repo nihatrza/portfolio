@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Risk | Nihat Rzaguluzada</title>
+<meta name="description" content="Which loan purposes have the highest default rates, and how do they compare with the portfolio average?">
+<link rel="stylesheet" href="../study.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script></head>
+<body>
+<header><a href="../../?tape=13">← <span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a><script src="../return.v1.js"></script><button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img src="../../media/c13.v1.webp" width="379" height="504" alt="">
+<a class="github" href="https://github.com/nihatrza/credit-risk-analytics"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span></a></aside>
+<article>
+<div class="tag">VHS / #14 &nbsp; · &nbsp; <span lang="en">ANALYTICS & BI</span><span lang="az">ANALİTİKA VƏ BI</span></div>
+<h1>Credit Risk</h1>
+<div class="metrics"><div><strong><span lang="en">31,522</span><span lang="az">31 522</span></strong><span lang="en">Loans</span><span lang="az">Kredit</span></div><div><strong><span lang="en">$304.62M</span><span lang="az">$304,62 mln</span></strong><span lang="en">Loan amount</span><span lang="az">Kredit məbləği</span></div><div><strong><span lang="en">21.59%</span><span lang="az">21,59%</span></strong><span lang="en">Default rate</span><span lang="az">Defolt faizi</span></div></div>
+<a class="source" href="https://github.com/nihatrza/credit-risk-analytics/blob/4af37812715c0a8fd316fd2766813242a010253d/README.md?plain=1#L85-L99">README · L85–99</a>
+<div class="tools">Python / Pandas / PostgreSQL / SQL / Power BI</div>
+<section><h2><span lang="en">Business question</span><span lang="az">Biznes sualı</span></h2><p><span lang="en">Which loan purposes have the highest default rates, and how do they compare with the portfolio average?</span><span lang="az">Hansı kredit məqsədləri üzrə defolt faizi daha yüksəkdir və bu göstərici portfelin orta səviyyəsindən nə qədər fərqlənir?</span></p><a class="source" href="https://github.com/nihatrza/credit-risk-analytics/blob/4af37812715c0a8fd316fd2766813242a010253d/README.md?plain=1#L103-L124">README · L103–124</a></section><section><h2><span lang="en">Data & method</span><span lang="az">Məlumat və metod</span></h2><p><span lang="en">This is a practice analysis of the Kaggle Credit Risk Dataset. The repository does not establish whether the records are synthetic. I cleaned the data in Pandas, grouped loans by purpose in PostgreSQL and visualized the results in Power BI.</span><span lang="az">Bu tədris layihəsində Kaggle Credit Risk Dataset məlumatlarından istifadə etdim. Repo qeydlərin sintetik olub-olmadığını açıqlamır. Məlumatları Pandas ilə təmizlədim, PostgreSQL-də kreditləri məqsədə görə qruplaşdırdım və nəticələri Power BI-da göstərdim.</span></p><a class="source" href="https://github.com/nihatrza/credit-risk-analytics/blob/4af37812715c0a8fd316fd2766813242a010253d/README.md?plain=1#L264-L301">README · L264–301</a></section><section><h2><span lang="en">Key findings</span><span lang="az">Əsas nəticələr</span></h2><p><span lang="en">Debt consolidation had the highest default rate at 28.45%, followed by medical expenses at 26.60%. Business venture loans had the lowest rate at 14.70%. These are observed rates in this sample.</span><span lang="az">Ən yüksək defolt faizi borcların birləşdirilməsi üçün verilən kreditlərdə (28,45%), sonra isə tibbi xərclər üzrə kreditlərdə (26,60%) müşahidə olundu. Ən aşağı göstərici biznes kreditlərində idi (14,70%). Bu nəticələr yalnız təhlil edilən məlumatlara aiddir.</span></p><a class="source" href="https://github.com/nihatrza/credit-risk-analytics/blob/4af37812715c0a8fd316fd2766813242a010253d/README.md?plain=1#L117-L124">README · L117–124</a></section><section><h2><span lang="en">Recommendation</span><span lang="az">Tövsiyə</span></h2><p><span lang="en">Review debt-to-income limits for debt consolidation loans. Compare defaults across income bands before deciding whether a tighter limit is justified.</span><span lang="az">Borcların birləşdirilməsi üzrə kreditlərdə borcun gəlirə nisbəti üçün tətbiq edilən hədləri nəzərdən keçirmək olar. Həddi sərtləşdirməzdən əvvəl gəlir qrupları üzrə defolt faizlərini müqayisə etmək məqsədəuyğundur.</span></p><a class="source" href="https://github.com/nihatrza/credit-risk-analytics/blob/4af37812715c0a8fd316fd2766813242a010253d/README.md?plain=1#L246-L256">README · L246–256</a></section>
+<section><h2><span lang="en">Dashboard</span><span lang="az">Analitik panel</span></h2>
+<a class="shot" href="dashboard.v1.webp" target="_blank" rel="noopener"><img src="dashboard.v1.webp" width="1574" height="874" loading="lazy" alt="Credit Risk dashboard"><span lang="en">Open full image</span><span lang="az">Tam ölçüdə aç</span></a>
+<a class="source" href="https://github.com/nihatrza/credit-risk-analytics/blob/4af37812715c0a8fd316fd2766813242a010253d/images/overview_dashboard.png"><span lang="en">Original screenshot</span><span lang="az">Orijinal görüntü</span></a></section>
+</article></main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer></body></html>

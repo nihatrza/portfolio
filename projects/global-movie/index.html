@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Movie Pipeline | Nihat Rzaguluzada</title>
+<meta name="description" content="How can a film catalogue stay up to date without losing comparable financial measures?">
+<link rel="stylesheet" href="../study.v1.css">
+<script>
+const doc=document.documentElement
+try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
+function toggle(){
+ doc.lang=doc.lang==='en'?'az':'en'
+ try{localStorage.setItem('vhsLang',doc.lang)}catch{}
+}
+</script></head>
+<body>
+<header><a href="../../?tape=8">← <span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a><script src="../return.v1.js"></script><button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<main>
+<aside><img src="../../media/c8.v1.webp" width="379" height="504" alt="">
+<a class="github" href="https://github.com/nihatrza/global-movie-analytics-pipeline"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span></a></aside>
+<article>
+<div class="tag">VHS / #9 &nbsp; · &nbsp; <span lang="en">Data Engineering</span><span lang="az">Məlumat mühəndisliyi</span></div>
+<h1>Global Movie Pipeline</h1>
+<div class="metrics"><div><strong><span lang="en">6 655</span><span lang="az">6 655</span></strong><span lang="en">Films</span><span lang="az">Film</span></div><div><strong><span lang="en">73.36%</span><span lang="az">73,36%</span></strong><span lang="en">Profitable</span><span lang="az">Mənfəətli</span></div><div><strong><span lang="en">115.31%</span><span lang="az">115,31%</span></strong><span lang="en">Median ROI</span><span lang="az">Median ROI</span></div></div>
+<a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/README.md?plain=1#L74-L81">README · L74–81</a><a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/power_bi/Global_Movie_Analytics.pbix">Power BI · ROI</a>
+<div class="tools">Airflow / BigQuery / Power BI</div>
+<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">How can a film catalogue stay up to date without losing comparable financial measures?</span><span lang="az">Film kataloqunu yeniləyərkən maliyyə göstəricilərinin müqayisə imkanını necə saxlamaq olar?</span></p><a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/README.md?plain=1#L1-L40">README · L1–40</a></section><section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">Airflow runs incremental TMDB loads. BigQuery models the releases for consistent budget and revenue comparisons.</span><span lang="az">Airflow TMDB-dən yeni məlumatları mərhələli yükləyir. BigQuery büdcə və gəliri eyni qayda ilə müqayisə etmək üçün filmləri modelləşdirir.</span></p><a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/README.md?plain=1#L85-L145">README · L85–145</a></section><section><h2><span lang="en">Data flow</span><span lang="az">Məlumat axını</span></h2><div class="flow"><div><b>TMDB</b><span lang="en">Film metadata</span><span lang="az">Film məlumatları</span></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0v16m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg><div><b>Airflow</b><span lang="en">Incremental loads</span><span lang="az">Artımlı yükləmə</span></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0v16m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg><div><b>BigQuery</b><span lang="en">Star schema</span><span lang="az">Ulduz sxemi</span></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0v16m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg><div><b>Power BI</b><span lang="en">Financial performance</span><span lang="az">Maliyyə nəticələri</span></div></div><a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/README.md?plain=1#L85-L145">README · L85–145</a></section><section><h2><span lang="en">Outcome</span><span lang="az">Nəticə</span></h2><p><span lang="en">Of 6,655 films with positive budgets and revenue, 6,614 meet the Power BI ROI measure’s minimum budget of $100,000. Their median ROI is 115.31% and their mean is 421.93%. Both use the roi column in vw_fact_movies_unique.</span><span lang="az">Büdcəsi və gəliri müsbət olan 6 655 filmdən 6 614-nün büdcəsi Power BI-da ROI üçün qoyulan 100 000 dollar həddinə çatır. Bu qrupda median ROI 115,31%, orta ROI 421,93%-dir. Hər ikisini vw_fact_movies_unique cədvəlinin roi sütunundan hesabladım.</span></p><a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/README.md?plain=1#L74-L81">README · L74–81</a><a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/power_bi/Global_Movie_Analytics.pbix">Power BI · ROI</a></section>
+<section><h2><span lang="en">Dashboard</span><span lang="az">Analitik panel</span></h2>
+<a class="shot" href="dashboard.v1.webp" target="_blank" rel="noopener"><img src="dashboard.v1.webp" width="1600" height="925" loading="lazy" alt="Global Movie Pipeline dashboard"><span lang="en">Open full image</span><span lang="az">Tam ölçüdə aç</span></a>
+<a class="source" href="https://github.com/nihatrza/global-movie-analytics-pipeline/blob/96fc8de0caa66b97f3ab1e26c8bd762a00a493b7/power_bi/dashboard_screenshots/page1_executive_overview.png"><span lang="en">Original screenshot</span><span lang="az">Orijinal görüntü</span></a></section>
+</article></main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer></body></html>

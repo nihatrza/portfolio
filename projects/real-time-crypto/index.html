@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Real-Time Crypto | Nihat Rzaguluzada</title>
-<meta name="description" content="Streamlit displays the latest automated quality report. The checks cover missing values, duplicates, invalid prices and quantities, unexpected symbols, timestamps and market coverage.">
-<link rel="stylesheet" href="../case.v1.css">
+<title>Crypto Trades | Nihat Rzaguluzada</title>
+<meta name="description" content="How can the same trade stream support live monitoring and historical queries?">
+<link rel="stylesheet" href="../study.v1.css">
 <script>
 const doc=document.documentElement
 try{if(localStorage.getItem('vhsLang')==='az')doc.lang='az'}catch{}
@@ -13,24 +12,21 @@ function toggle(){
  doc.lang=doc.lang==='en'?'az':'en'
  try{localStorage.setItem('vhsLang',doc.lang)}catch{}
 }
-</script>
-</head>
+</script></head>
 <body>
-<header><a href="../../?tape=12"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h19" stroke="currentColor" fill="none" stroke-width="2"/></svg><span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a>
-<button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
+<header><a href="../../?tape=12">← <span lang="en">All projects</span><span lang="az">Bütün layihələr</span></a><script src="../return.v1.js"></script><button onclick="toggle()"><span lang="en">AZ · Azərbaycan dili</span><span lang="az">EN · English</span></button></header>
 <main>
-<aside><img width="379" height="504" fetchpriority="high" src="../../media/c12.v1.webp" alt="">
-<a class="github" href="https://github.com/nihatrza/realtime-crypto-pipeline"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 14 14 2H3M14 2v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></aside>
+<aside><img src="../../media/c12.v1.webp" width="379" height="504" alt="">
+<a class="github" href="https://github.com/nihatrza/realtime-crypto-pipeline"><span lang="en">View on GitHub</span><span lang="az">GitHub-da bax</span></a></aside>
 <article>
-<div class="tag">VHS / #13 &nbsp; · &nbsp; <span lang="en">DATA ENGINEERING</span><span lang="az">MƏLUMAT MÜHƏNDİSLİYİ</span></div>
-<h1>Real-Time Crypto</h1>
-<div class="stat"><strong><span lang="en">2</span><span lang="az">2</span></strong><span lang="en">independent Kafka consumers</span><span lang="az">müstəqil Kafka istehlakçısı</span></div>
-<a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L261-L268">README · L261–268</a>
-<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">How can one feed of BTCUSDT and ETHUSDT trades support both live monitoring and historical queries?</span><span lang="az">BTCUSDT və ETHUSDT əməliyyatlarının eyni axınından həm canlı monitorinq, həm də tarixi təhlil üçün necə istifadə etmək olar?</span></p><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L83-L100">README · L83–100</a></section>
-<section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">I sent Binance trades to the crypto-trades topic. One consumer writes to TimescaleDB, while the other stores Parquet files for DuckDB queries. Each group tracks its own progress.</span><span lang="az">Binance əməliyyatlarını Kafka-nın crypto-trades mövzusuna ötürdüm. Bir istehlakçı məlumatları TimescaleDB-yə yazır, digəri DuckDB sorğuları üçün Parquet fayllarında saxlayır. Hər qrup oxuduğu qeydlərin mövqeyini ayrıca izləyir.</span></p><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L261-L282">README · L261–282</a></section>
-<section><h2><span lang="en">Architecture &amp; tools</span><span lang="az">Arxitektura və alətlər</span></h2><div class="flow"><b>Binance WebSocket</b><i aria-hidden="true"></i><b>Python · Kafka</b><i aria-hidden="true"></i><div class="split"><b>TimescaleDB</b><b>Parquet → DuckDB</b></div><i aria-hidden="true"></i><b>Streamlit</b></div><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L117-L161">README · L117–161</a></section>
-<section><h2><span lang="en">Result</span><span lang="az">Nəticə</span></h2><p><span lang="en">Streamlit displays the latest automated quality report. The checks cover missing values, duplicates, invalid prices and quantities, unexpected symbols, timestamps and market coverage.</span><span lang="az">Streamlit son avtomatik keyfiyyət hesabatını göstərir. Yoxlamalar boş və təkrarlanan qeydləri, etibarsız qiymət və miqdarları, gözlənilməyən ticarət cütlərini, vaxt uyğunsuzluqlarını və məlumat əhatəsini nəzərdən keçirir.</span></p><a class="ref" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L493-L520">README · L493–520</a></section>
-</article>
-</main>
-<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer>
-</body></html>
+<div class="tag">VHS / #13 &nbsp; · &nbsp; <span lang="en">Data Engineering</span><span lang="az">Məlumat mühəndisliyi</span></div>
+<h1>Crypto Trades</h1><span lang="en">3-hour window</span><span lang="az">3 saatlıq pəncərə</span>
+<div class="metrics"><div><strong><span lang="en">1 280 692</span><span lang="az">1 280 692</span></strong><span lang="en">Trades</span><span lang="az">Əqd</span></div><div><strong><span lang="en">245.47M</span><span lang="az">245,47 mln</span></strong><span lang="en">Volume (USDT)</span><span lang="az">Həcm (USDT)</span></div><div><strong><span lang="en">2</span><span lang="az">2</span></strong><span lang="en">Trading pairs</span><span lang="az">Ticarət cütü</span></div></div>
+<a class="source" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/assets/dashboard-overview.png"><span lang="en">Dashboard snapshot</span><span lang="az">Panel görüntüsü</span></a>
+<div class="tools">Kafka / TimescaleDB / Parquet</div>
+<section><h2><span lang="en">Problem</span><span lang="az">Problem</span></h2><p><span lang="en">How can the same trade stream support live monitoring and historical queries?</span><span lang="az">Eyni əməliyyat axınından həm cari monitorinq, həm də keçmiş dövrlərin təhlili üçün necə istifadə etmək olar?</span></p><a class="source" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L1-L40">README · L1–40</a></section><section><h2><span lang="en">Solution</span><span lang="az">Həll</span></h2><p><span lang="en">Independent Kafka consumers write trades to TimescaleDB and Parquet. DuckDB queries the archived files.</span><span lang="az">Ayrı Kafka istehlakçıları əqdləri TimescaleDB-yə və Parquet fayllarına yazır. DuckDB arxiv fayllarında sorğuları icra edir.</span></p><a class="source" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L117-L210">README · L117–210</a></section><section><h2><span lang="en">Data flow</span><span lang="az">Məlumat axını</span></h2><div class="flow"><div><b>Binance</b><span lang="en">WebSocket trades</span><span lang="az">WebSocket üzərindən əqdlər</span></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0v16m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg><div><b>Kafka</b><span lang="en">Independent consumers</span><span lang="az">Müstəqil istehlakçılar</span></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0v16m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg><div><b>TimescaleDB ∥ Parquet</b><span lang="en">Recent trades and archive</span><span lang="az">Son əqdlər və arxiv</span></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0v16m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg><div><b>Streamlit</b><span lang="en">Market dashboard</span><span lang="az">Bazar paneli</span></div></div><a class="source" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/README.md?plain=1#L117-L210">README · L117–210</a></section><section><h2><span lang="en">Outcome</span><span lang="az">Nəticə</span></h2><p><span lang="en">The dashboard shows BTCUSDT and ETHUSDT in a three-hour window. The totals cover only that interval.</span><span lang="az">Paneldə BTCUSDT və ETHUSDT üzrə üç saatın məlumatı göstərilir. Yekun göstəricilər yalnız həmin müddətə aiddir.</span></p><a class="source" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/assets/dashboard-overview.png"><span lang="en">Dashboard snapshot</span><span lang="az">Panel görüntüsü</span></a></section>
+<section><h2><span lang="en">Dashboard</span><span lang="az">Analitik panel</span></h2>
+<a class="shot" href="dashboard.v1.webp" target="_blank" rel="noopener"><img src="dashboard.v1.webp" width="1600" height="705" loading="lazy" alt="Crypto Trades dashboard"><span lang="en">Open full image</span><span lang="az">Tam ölçüdə aç</span></a>
+<a class="source" href="https://github.com/nihatrza/realtime-crypto-pipeline/blob/4b7e438311eda404dbb97080e7c6bf81bc412eaf/assets/dashboard-overview.png"><span lang="en">Original screenshot</span><span lang="az">Orijinal görüntü</span></a></section>
+</article></main>
+<footer>Nihat Rzaguluzada <span>BAKU / AZ</span></footer></body></html>
